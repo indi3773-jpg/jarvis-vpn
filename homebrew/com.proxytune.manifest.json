@@ -1,0 +1,13 @@
+{
+  "id": "com.proxytune",
+  "version": "3.0.12",
+  "type": "web",
+  "title": "Jarvis VPN — VPN + WG",
+  "iconUri": "https://raw.githubusercontent.com/indi3773-jpg/jarvis-vpn/main/docs/heavy-icon.png",
+  "sourceUrl": "https://github.com/indi3773-jpg/jarvis-vpn",
+  "rootRequired": true,
+  "ipkUrl": "https://raw.githubusercontent.com/indi3773-jpg/jarvis-vpn/main/releases/com.proxytune_3.0.12_all.ipk",
+  "ipkHash": {
+    "sha256": "8bedc12527f7e9fcd4fad198f2afad0fd166ef217f0c893ef93bd357b7604976"
+  }
+}

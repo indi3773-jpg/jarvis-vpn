@@ -45,6 +45,10 @@ python build/build_vless_ipk.py
 
 Для своей сборки создайте `donation.local.json` по образцу `donation.local.example.json`. Этот файл не публикуется.
 
+## Homebrew Channel
+
+Готовые файлы заявки находятся в папке [homebrew/](homebrew/README.md).
+
 ## Лицензии
 
 - Тяжёлая версия основана на ProxyTune и распространяется по GPL-3.0: [heavy/LICENSE](heavy/LICENSE).

@@ -1,0 +1,13 @@
+{
+  "id": "vless.m.vpn",
+  "version": "3.0.69",
+  "type": "web",
+  "title": "Jarvis VPN — ПРЯМЫЕ ССЫЛКИ ИЗ TELEGRAM",
+  "iconUri": "https://raw.githubusercontent.com/indi3773-jpg/jarvis-vpn/main/docs/light-icon.png",
+  "sourceUrl": "https://github.com/indi3773-jpg/jarvis-vpn",
+  "rootRequired": true,
+  "ipkUrl": "https://raw.githubusercontent.com/indi3773-jpg/jarvis-vpn/main/releases/vless.m.vpn_3.0.69_all.ipk",
+  "ipkHash": {
+    "sha256": "61e2e4da328549c57b39774d63eb112c69a6ae1dc6a41ddd01e6a0671efccc77"
+  }
+}

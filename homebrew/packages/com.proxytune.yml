@@ -1,0 +1,28 @@
+title: Jarvis VPN — VPN + WG
+iconUri: https://raw.githubusercontent.com/indi3773-jpg/jarvis-vpn/main/docs/heavy-icon.png
+manifestUrl: https://raw.githubusercontent.com/indi3773-jpg/jarvis-vpn/main/homebrew/com.proxytune.manifest.json
+category: system
+pool: main
+requirements:
+  webosRelease: '>=4.0'
+shortDescription: Xray + AmneziaWG VPN для rooted LG webOS
+description: |
+  # Jarvis VPN — VPN + WG
+
+  **WG + ПРЯМЫЕ ССЫЛКИ ИЗ TELEGRAM**
+
+  Единый VPN-клиент для rooted LG webOS на базе Xray и AmneziaWG.
+
+  - VLESS, Trojan, VMess, Shadowsocks и SOCKS5
+  - AmneziaWG для дополнительного обхода блокировок
+  - Режим «только YouTube» и «весь телевизор»
+  - История серверов, диагностика и журнал
+  - Управление с ТВ и телефона
+  - Автозапуск после включения ТВ
+
+  Требуются root-права и Homebrew Channel.
+
+  Исходники: https://github.com/indi3773-jpg/jarvis-vpn
+  Обратная связь: https://t.me/Meg_Di
+funding:
+  github: [indi3773-jpg]
