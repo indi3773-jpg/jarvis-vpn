@@ -1,0 +1,24 @@
+#!/bin/sh
+
+APP_DIR="/media/developer/apps/usr/palm/applications/vless.m.vpn"
+LOG_DIR="${APP_DIR}/log"
+DELETED=0
+
+# Удаляем только vless.log если существует
+if [ -f "${LOG_DIR}/vless.log" ]; then
+    rm -f "${LOG_DIR}/vless.log"
+    DELETED=$((DELETED + 1))
+    MESSAGE="Лог-файл vless.log удален"
+    ICON="${APP_DIR}/images/largeIcon.png"
+else
+    MESSAGE="Лог-файл vless.log не найден"
+    ICON="${APP_DIR}/images/warning.png"
+fi
+
+# Отправляем уведомление
+luna-send-pub -f -n 1 luna://com.webos.notification/createToast '{
+    "message": "'"$MESSAGE"'",
+    "iconUrl": "'"$ICON"'"
+}' &
+
+exit 0

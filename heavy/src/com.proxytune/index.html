@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Jarvis VPN</title>
+<link rel="stylesheet" href="css/index.css">
+</head>
+
+<body data-app-name="Jarvis VPN" data-app-version="3.0.12">
+
+<div id="app">
+
+    <div class="header">
+        <div class="logo">
+            <img class="logo-mark" src="logo.svg" alt="">
+            <div class="logo-copy"><div>Jarvis <span>VPN</span></div><small>XRAY + AMNEZIA WG</small></div>
+            <span class="version">v3.0.12</span>
+        </div>
+
+        <div class="header-actions">
+            <button type="button" id="btnDonateTop" class="support-btn-top" tabindex="0" onclick="openDonationModal(event)" onkeydown="if(event.keyCode === 13 || event.key === 'Enter') { this.click(); event.preventDefault(); }">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg>
+                Поддержать разработчиков
+            </button>
+            <a id="feedbackTop" class="feedback-link" href="https://t.me/Meg_Di" target="_blank" rel="noopener" tabindex="0">@Meg_Di</a>
+
+
+            <!-- 🔥 НОВЫЙ БЛОК: ТУМБЛЕР АВТОЗАПУСКА В ХЕДЕРЕ 🔥 -->
+            <div class="autostart-header-block">
+                <span class="autostart-label">АВТОЗАПУСК</span>
+                <label class="switch">
+                    <input type="checkbox" id="autostartToggle" tabindex="0">
+                    <span class="slider round"></span>
+                </label>
+            </div>
+
+            <!-- 🔥 SPLIT: ПЕРЕКЛЮЧАТЕЛЬ РЕЖИМА ТУННЕЛЯ 🔥 -->
+            <div class="mode-header-block">
+                <span class="mode-label">РЕЖИМ</span>
+                <div class="mode-seg" id="modeSeg">
+                    <button type="button" class="mode-btn" data-mode="all" tabindex="0">Все</button>
+                    <button type="button" class="mode-btn active" data-mode="split" tabindex="0">Только YouTube</button>
+                </div>
+            </div>
+
+
+        </div>
+    </div>
+
+    <div class="main">
+
+        <div class="left">
+
+            <div class="card about">
+                <div class="feature-banner">WG + ПРЯМЫЕ ССЫЛКИ ИЗ TELEGRAM</div>
+                <h3>О приложении</h3>
+                <p>
+                     <b>Jarvis VPN</b> — единый клиент для webOS. <br>
+                     Основной режим — <b>Xray</b> (VLESS, Trojan, VMess, Shadowsocks). <b>AmneziaWG</b> включается отдельно, когда нужен обход блокировок.
+                </p>
+                <div class="engine-switch">
+                    <span>ДВИЖОК</span>
+                    <div class="engine-seg"><button id="engineXray" class="active" tabindex="0">Xray</button><button id="engineAwg" tabindex="0">AmneziaWG</button></div>
+                    <small id="engineHint">Основной режим. Определяется автоматически по ссылке.</small>
+                </div>
+    
+                <p style="margin-top: 12px; color: #3dd9b8; font-weight: 500; font-size: 15px;">
+                     📱 Для управления серверами отсканируйте QR-код камерой телефона или введите IP-адрес в адресную строку браузера.
+                </p>
+            </div>
+
+            <div class="network-info-card">
+                <div class="network-details">
+                    <div class="info-group">
+                        <span class="info-label">IP АДРЕС</span>
+                        <span id="ip-address" class="info-value">Определение...</span>
+                    </div>
+                    <div class="info-group">
+                        <span class="info-label">СТАТУС</span>
+                        <div class="status-wrapper">
+                            <div id="status-dot" class="status-dot dot-red"></div>
+                            <span id="status-text" class="status-text text-red">Остановлен</span>
+                        </div>
+                    </div>
+                    <div class="info-group" style="margin-right: 0;">
+                        <span class="info-label">ССЫЛКА</span>
+                        <span id="linkStatus" class="info-value off">Нет</span>
+                    </div>
+                </div>
+                
+                <div class="qr-wrapper" id="qr-container" style="display: none;">
+                    <span class="info-label" style="text-align: center; margin-bottom: 8px; display: block;">ТЕЛЕФОН</span>
+                    <div id="qrcode-box" style="background: #ffffff; padding: 6px; border-radius: 8px;"></div>
+                </div>
+            </div>
+            
+
+
+            <div class="diag-card expanded">
+                <div class="diag-card-head"><b>Диагностика сети</b><span id="diagCardText">Проверяем интернет и VPN…</span></div>
+                <div class="diag-card-results">
+                    <div><span>Интернет</span><b id="diagCardInternet">Проверяем…</b></div>
+                    <div><span>VPN</span><b id="diagCardVpn">Проверяем…</b></div>
+                    <div><span>Сервер</span><b id="diagCardKey">Проверяем…</b></div>
+                </div>
+                <p id="diagCardHelp">Это займёт несколько секунд.</p>
+                <div class="diag-journal"><b>Журнал</b><textarea id="diagCardLog" readonly tabindex="0"></textarea></div>
+                <div class="diag-card-actions"><button id="diagCardBtn" tabindex="0">Проверить</button></div>
+            </div>
+        </div>
+
+        <div class="right">
+
+            <div id="vpnBtnWrapper">
+                <button id="btnToggle" class="vpn-button" tabindex="0">
+                    <svg viewBox="0 0 1024 1024" class="power-svg">
+                        <path d="M664.9 330.1c12.8-13.3 44.2 13.3 44.2 13.3 34.3 44.2 54.8 100.3 54.8 161.2 0 142.9-112.6 258.7-251.6 258.7S260.7 647.5 260.7 504.6c0-61.9 21.1-118.7 56.3-163.2 0 0 27.5-24.4 41.5-11.4s10.4 35.9 2.3 46.1c-28.5 36-44.3 80.9-44.3 128.5 0 112.3 88 202.8 195.7 202.8S707.9 617 707.9 504.6c0-46.9-15.4-91.2-43.1-127-7.9-10.2-12.8-34.2 0.1-47.5z" fill="currentColor" />
+                        <path d="M484.3 288.1c0-15.4 12.4-27.9 28-27.9 15.4 0 28 12.5 28 27.9v195.8c0 15.4-12.4 27.9-28 27.9-15.4 0-28-12.5-28-27.9V288.1z" fill="currentColor" />
+                    </svg>
+                    <span id="vpnBtnText">Включить VPN</span>
+                </button>
+            </div>
+
+            <div class="button-caption"></div>
+
+            <div class="server-card">
+                <div class="server-header">
+                    Сервер-лист
+                </div>
+                <div id="firstServerItem" class="server-item active" tabindex="0">Ожидание ссылки...</div>
+                <div class="server-item" tabindex="0">Пусто</div>
+                <div class="server-item" tabindex="0">Пусто</div>
+                <div class="server-item" tabindex="0">Пусто</div>
+                <div class="server-item" tabindex="0">Пусто</div>
+                <div class="server-item" tabindex="0">Пусто</div>
+                <div class="server-item" tabindex="0">Пусто</div>
+                <div class="server-item" tabindex="0">Пусто</div>
+                <button class="clear-history" tabindex="0">Очистить всю историю</button>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div id="message" class="footer">Jarvis VPN • Xray + AmneziaWG • Обратная связь: <a class="footer-link" href="https://t.me/Meg_Di" target="_blank" rel="noopener">@Meg_Di</a></div>
+
+</div>
+
+<!-- МОДАЛЬНОЕ ОКНО ПЕРВОГО ЗАПУСКА -->
+<div id="tvWelcomeModal" class="modal-overlay">
+    <div class="card welcome-card">
+        
+        <div class="welcome-title-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                <line x1="12" y1="9" x2="12" y2="13"></line>
+                <line x1="12" y1="17" x2="12.01" y2="17"></line>
+            </svg>
+            <h2>Системные требования и настройки</h2>
+        </div>
+        
+        <p class="welcome-text">
+            Добро пожаловать в <b>Jarvis VPN</b>! Для корректной работы приложения на вашем телевизоре обязательно требуются:
+        </p>
+
+        <ul class="welcome-list">
+            <li>Наличие <b>Root-прав</b> на телевизоре.</li>
+            <li>Версия операционной системы <b>webOS 4.0</b> или выше.</li>
+            <li>Так же рекомендую в настройках сети телевизора LG выключите <b>IPv6</b> и настройте сеть вручную — измените <b>Сервер DNS на 1.1.1.1</b></li>
+        </ul>
+
+        <div class="compat-box">
+            <div class="compat-label">ПРОВЕРКА СОВМЕСТИМОСТИ</div>
+            <div class="compat-url">https://cani.rootmy.tv/</div>
+            <div class="compat-hint">(Откройте этот адрес в браузере)</div>
+        </div>
+
+        <button id="welcomeBtn" class="welcome-btn" tabindex="0"
+                onclick="closeTvWelcomeModal()" 
+                onkeydown="if(event.keyCode === 13 || event.key === 'Enter') { event.preventDefault(); closeTvWelcomeModal(); }">
+            Я понял, продолжить (60)
+        </button>
+    </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<div id="donationModal" class="modal-overlay">
+    <div class="donation-card" data-donation-root>
+        <div class="donation-head">
+            <div><span class="donation-eyebrow">СДЕЛАНО С ЗАБОТОЙ</span><h2>Спасибо, что вы с нами</h2></div>
+            <button id="closeDonation" class="donation-close" tabindex="0" aria-label="Закрыть">×</button>
+        </div>
+        <div class="donation-body">
+            <div class="donation-copy">
+                <p>Мы развиваем Jarvis VPN, чтобы Xray и AmneziaWG подключались одним нажатием. Ваша поддержка помогает исправлять ошибки и делать приложение удобнее. Если хочется сказать «спасибо» — можно отправить любую сумму.</p>
+                <div class="donation-bank" data-donation-bank></div>
+                <div class="donation-number" data-donation-card tabindex="0"></div>
+                <button class="donation-copy-btn" data-donation-copy tabindex="0">Скопировать номер</button>
+                <button class="donation-feedback-btn" data-feedback tabindex="0">Обратная связь</button>
+                <div class="donation-state" data-donation-state aria-live="polite"></div>
+                <small>Перевод добровольный. Проверяйте получателя перед отправкой.</small>
+            </div>
+            <div class="donation-qr-wrap"><img class="donation-qr" src="donation-qr.png" alt="QR-код поддержки разработчика"><span>Сканируйте QR-код для поддержки разработчика</span></div>
+        </div>
+    </div>
+</div>
+
+<!-- 🔥 ОКНО ДИАГНОСТИКИ 🔥 -->
+<div id="diagModal" class="modal-overlay">
+    <div id="diagBoxContainer" class="diag-box-container" tabindex="0">
+        <div class="diag-header">
+            <div class="diag-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></svg>
+                Проверка сети
+            </div>
+        </div>
+        <div class="diag-summary">
+            <p>Проверяем интернет, состояние VPN и наличие сервера. Это займёт несколько секунд.</p>
+            <div class="diag-row"><span>Интернет</span><b id="diagInternet">Проверяем…</b></div>
+            <div class="diag-row"><span>VPN на телевизоре</span><b id="diagVpn">Проверяем…</b></div>
+            <div class="diag-row"><span>Сервер или ключ</span><b id="diagKey">Проверяем…</b></div>
+            <p class="diag-help" id="diagHelp">Если интернет работает, а VPN выключен — просто включите его. Если VPN включён, но интернет не отвечает, попробуйте другой сервер.</p>
+        </div>
+        <details class="diag-details">
+            <summary>Подробности для разработчика</summary>
+            <textarea id="diagLogTextModal" class="diag-textarea" readonly tabindex="-1" aria-hidden="true"></textarea>
+        </details>
+        <div class="diag-actions"><button id="rerunDiag" tabindex="0">Проверить ещё раз</button><button id="closeDiag" tabindex="0">Закрыть</button></div>
+    </div>
+</div>
+
+<script>window.DONATION_CONFIG={bank:"Т-Банк",card:"__DONATION_CARD__"};</script>
+<script src="webOSTV.js"></script>
+<script src="js/qrcode.min.js"></script>
+<script src="js/donation.js"></script>
+<script src="js/feedback.js"></script>
+<script src="js/app.js"></script>
+<script src="js/unified.js"></script>
+
+<script>
+let welcomeTimer = null;
+window.isDiagOpen = false;
+window.isDonationOpen = false;
+window.isActionBlocked = false;
+window.actionBlockTimer = null; 
+let isHandlingBack = false;
+
+history.pushState(null, null, window.location.href);
+
+window.addEventListener('popstate', function(event) {
+    event.stopImmediatePropagation();
+    history.pushState(null, null, window.location.href);
+    handleSystemBackButton();
+}, true);
+
+function handleSystemBackButton() {
+    if (isHandlingBack) return; 
+    isHandlingBack = true;
+    setTimeout(() => { isHandlingBack = false; }, 500); 
+
+    if (window.isDonationOpen) {
+        closeDonationModal();
+    } else if (window.isDiagOpen) {
+        closeDiagnosticsModal();
+    } else if (document.getElementById('tvWelcomeModal').style.display === 'flex') {
+        closeTvWelcomeModal();
+    } else {
+        window.close(); 
+    }
+}
+
+document.addEventListener('keydown', function(event) {
+    var keyCode = event.keyCode;
+    var key = event.key || event.code;
+    var activeElement = document.activeElement;
+    
+    if (keyCode === 461 || keyCode === 27 || keyCode === 8 || key === "Escape" || key === "Backspace") {
+        event.preventDefault(); 
+        event.stopPropagation();
+        event.stopImmediatePropagation(); 
+        handleSystemBackButton();
+        return;
+    }
+
+    var welcomeModal = document.getElementById('tvWelcomeModal');
+    if (welcomeModal && welcomeModal.style.display === 'flex') {
+        if (keyCode >= 37 && keyCode <= 40) {
+            event.preventDefault();
+            event.stopImmediatePropagation();
+            var welcomeBtn = document.getElementById('welcomeBtn');
+            if (welcomeBtn && activeElement !== welcomeBtn) welcomeBtn.focus();
+            return;
+        }
+    }
+
+    if (window.isDonationOpen) {
+        var donateItems = [document.getElementById('closeDonation'), document.querySelector('#donationModal [data-donation-copy]'), document.querySelector('#donationModal [data-feedback]')].filter(Boolean);
+        var donateIndex = donateItems.indexOf(activeElement);
+        if (keyCode >= 37 && keyCode <= 40) {
+            event.preventDefault();
+            event.stopPropagation();
+            event.stopImmediatePropagation();
+            var donateStep = (keyCode === 38 || keyCode === 37) ? -1 : 1;
+            donateItems[(donateIndex + donateStep + donateItems.length) % donateItems.length].focus();
+            return;
+        }
+        if (keyCode === 13 || key === 'Enter') {
+            event.preventDefault();
+            event.stopPropagation();
+            event.stopImmediatePropagation();
+            if (activeElement && activeElement.click) activeElement.click();
+            return;
+        }
+        return;
+    }
+
+    if (window.isDiagOpen) {
+        var diagItems = [document.querySelector('.diag-details summary'), document.getElementById('rerunDiag'), document.getElementById('closeDiag')].filter(Boolean);
+        var diagIndex = diagItems.indexOf(activeElement);
+        if (keyCode >= 37 && keyCode <= 40) {
+            event.preventDefault();
+            event.stopImmediatePropagation();
+            var step = (keyCode === 38 || keyCode === 37) ? -1 : 1;
+            diagItems[(diagIndex + step + diagItems.length) % diagItems.length].focus();
+            return;
+        }
+        if (keyCode === 13 || key === 'Enter') {
+            event.preventDefault();
+            event.stopImmediatePropagation();
+            if (activeElement && activeElement.click) activeElement.click();
+            return;
+        }
+        return;
+    }
+
+    if (!activeElement) return;
+
+    if (keyCode === 13 || key === 'Enter') {
+        if (activeElement.id === 'btnToggle') {
+            if (window.isActionBlocked) {
+                event.preventDefault();
+                event.stopImmediatePropagation();
+                return; 
+            } else {
+                event.preventDefault();
+                event.stopImmediatePropagation();
+                activeElement.click(); 
+                return;
+            }
+        }
+        
+        if (activeElement.id === 'diagCardBtn') {
+            event.preventDefault();
+            event.stopImmediatePropagation(); 
+            if (window.runDiagnosticsCard) window.runDiagnosticsCard();
+            else activeElement.click();
+            return;
+        }
+    }
+
+    // Навигация вверх
+    if (keyCode === 38 || key === 'ArrowUp') {
+        if (activeElement.id === 'firstServerItem') { 
+            event.preventDefault();
+            event.stopImmediatePropagation();
+            var vpnBtn = document.getElementById('btnToggle');
+            if (vpnBtn) vpnBtn.focus();
+            return;
+        }
+        
+        if (activeElement.id === 'btnDonateTop' || activeElement.id === 'feedbackTop' || activeElement.id === 'diagCardBtn' || activeElement.id === 'autostartToggle') {
+            event.preventDefault();
+            event.stopImmediatePropagation();
+            var vpnBtn = document.getElementById('btnToggle');
+            if (vpnBtn) vpnBtn.focus();
+            return;
+        }
+
+        if (activeElement.id === 'btnToggle') { 
+            event.preventDefault();
+            event.stopImmediatePropagation();
+            var autostartBtn = document.getElementById('autostartToggle');
+            var diagBtn = document.getElementById('diagCardBtn');
+            
+            // 🔥 УМНЫЙ ПЕРЕПРЫГ: Если тумблер активен — идем на него, иначе сразу на Диагностику
+            if (autostartBtn && !autostartBtn.disabled) {
+                autostartBtn.focus();
+            } else if (diagBtn) {
+                diagBtn.focus();
+            }
+            return;
+        }
+    }
+    
+    // Навигация вниз
+    if (keyCode === 40 || key === 'ArrowDown') {
+        if (activeElement.id === 'btnDonateTop' || activeElement.id === 'feedbackTop' || activeElement.id === 'diagCardBtn' || activeElement.id === 'autostartToggle') { 
+            event.preventDefault();
+            event.stopImmediatePropagation();
+            var vpnBtn = document.getElementById('btnToggle');
+            if (vpnBtn) vpnBtn.focus();
+            return;
+        }
+
+        if (activeElement.id === 'btnToggle') { 
+            event.preventDefault();
+            event.stopImmediatePropagation();
+            var firstServer = document.getElementById('firstServerItem');
+            if (firstServer) firstServer.focus();
+            return;
+        }
+    }
+    
+    // Навигация влево-вправо в хедере
+    if (keyCode === 37 || key === 'ArrowLeft') {
+        if (activeElement.id === 'feedbackTop') {
+            event.preventDefault();
+            event.stopImmediatePropagation();
+            var donateBtn = document.getElementById('btnDonateTop');
+            if (donateBtn) donateBtn.focus();
+            return;
+        }
+        if (activeElement.id === 'autostartToggle') {
+            event.preventDefault();
+            event.stopImmediatePropagation();
+            var feedbackBtn = document.getElementById('feedbackTop');
+            if (feedbackBtn) feedbackBtn.focus();
+            return;
+        }
+        if (activeElement.id === 'diagCardBtn') {
+            event.preventDefault();
+            event.stopImmediatePropagation();
+            var donateBtn = document.getElementById('btnDonateTop');
+            if (donateBtn) donateBtn.focus();
+            return;
+        }
+    }
+    
+    if (keyCode === 39 || key === 'ArrowRight') {
+        if (activeElement.id === 'btnDonateTop') {
+            event.preventDefault();
+            event.stopImmediatePropagation();
+            var feedbackBtn = document.getElementById('feedbackTop');
+            if (feedbackBtn) feedbackBtn.focus();
+            return;
+        }
+        if (activeElement.id === 'feedbackTop') {
+            event.preventDefault();
+            event.stopImmediatePropagation();
+            var autostartBtn = document.getElementById('autostartToggle');
+            if (autostartBtn) autostartBtn.focus();
+            return;
+        }
+        if (activeElement.id === 'diagCardBtn') {
+            event.preventDefault();
+            event.stopImmediatePropagation();
+            var autostartBtn = document.getElementById('autostartToggle');
+            // 🔥 Переходим вправо на тумблер только если он доступен
+            if (autostartBtn && !autostartBtn.disabled) {
+                autostartBtn.focus();
+            }
+            return;
+        }
+    }
+    
+}, true); 
+
+function closeTvWelcomeModal() {
+    if (welcomeTimer) clearInterval(welcomeTimer);
+    localStorage.setItem('proxytune_xray_welcome_seen', 'true');
+    const modal = document.getElementById('tvWelcomeModal');
+    if (modal) modal.style.display = 'none';
+    const btnToggle = document.getElementById('btnToggle');
+    if (btnToggle) btnToggle.focus();
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    if (!localStorage.getItem('proxytune_xray_welcome_seen')) {
+        const modal = document.getElementById('tvWelcomeModal');
+        modal.style.display = 'flex';
+        const welcomeBtn = document.getElementById('welcomeBtn');
+        if (welcomeBtn) {
+            welcomeBtn.focus();
+            
+            modal.onclick = function(e) {
+                if (document.activeElement !== welcomeBtn) welcomeBtn.focus();
+            };
+            
+            let timeLeft = 60;
+            welcomeTimer = setInterval(() => {
+                timeLeft--;
+                if (timeLeft > 0) {
+                    welcomeBtn.innerHTML = `Я понял, продолжить (${timeLeft})`;
+                } else {
+                    clearInterval(welcomeTimer);
+                    closeTvWelcomeModal();
+                }
+            }, 1000);
+        }
+    }
+});
+
+function openDonationModal(e) {
+    if (e) {
+        e.preventDefault();
+        e.stopPropagation();
+    }
+    window.isDonationOpen = true;
+    var modal = document.getElementById('donationModal');
+    modal.style.display = 'flex';
+    modal.onclick = function(event) {
+        if (event.target === modal) closeDonationModal();
+    };
+    setTimeout(function () {
+        var closeBtn = document.getElementById('closeDonation');
+        if (closeBtn) closeBtn.focus();
+    }, 50);
+}
+
+function closeDonationModal() {
+    window.isDonationOpen = false;
+    var modal = document.getElementById('donationModal');
+    if (modal) modal.style.display = 'none';
+    var donateBtn = document.getElementById('btnDonateTop');
+    if (donateBtn) donateBtn.focus();
+}
+
+document.getElementById('closeDonation').addEventListener('click', closeDonationModal);
+
+function openDiagnosticsModal(e) {
+    if (e) {
+        e.preventDefault();
+        e.stopPropagation();
+    }
+
+    window.isDiagOpen = true;
+    if (window.actionBlockTimer) clearTimeout(window.actionBlockTimer);
+    window.isActionBlocked = false;
+
+    var modal = document.getElementById('diagModal');
+    var logBox = document.getElementById('diagLogTextModal');
+    var container = document.getElementById('diagBoxContainer');
+    var internet = document.getElementById('diagInternet');
+    var vpn = document.getElementById('diagVpn');
+    var key = document.getElementById('diagKey');
+    var help = document.getElementById('diagHelp');
+
+    function setState(el, text, kind) {
+        if (!el) return;
+        el.textContent = text;
+        el.className = kind || '';
+    }
+
+    modal.style.display = 'flex';
+    logBox.value = 'Проверка выполняется…';
+    setState(internet, 'Проверяем…', 'wait');
+    setState(vpn, 'Проверяем…', 'wait');
+    setState(key, 'Проверяем…', 'wait');
+    help.textContent = 'Это займёт несколько секунд.';
+
+    var statusRequest = fetch(API_URL + '/status').then(function (res) { return res.json(); }).catch(function () { return null; });
+    var diagnosticsRequest = fetch(API_URL + '/run-diagnostics').then(function (res) { return res.json(); }).catch(function (error) {
+        return { success: false, log: 'Ошибка сети: ' + error.message };
+    });
+
+    Promise.all([statusRequest, diagnosticsRequest]).then(function (results) {
+        var status = results[0];
+        var data = results[1];
+        var log = data && data.log ? data.log : 'Нет данных для отображения';
+        logBox.value = log;
+
+        if (status) {
+            setState(vpn, status.running ? 'Включён' : 'Выключен', status.running ? 'ok' : 'warn');
+            setState(key, status.hasLink ? 'Добавлен' : 'Не добавлен', status.hasLink ? 'ok' : 'warn');
+        } else {
+            setState(vpn, 'Нет связи', 'err');
+            setState(key, 'Нет связи', 'err');
+        }
+
+        if (/Connect OK/.test(log)) {
+            setState(internet, 'Работает', 'ok');
+        } else {
+            setState(internet, 'Не отвечает', 'err');
+        }
+
+        if (status && /Connect OK/.test(log) && !status.running) {
+            help.textContent = 'Интернет работает. VPN выключен — нажмите большую кнопку питания.';
+        } else if (status && status.running && !/Connect OK/.test(log)) {
+            help.textContent = 'VPN включён, но интернет не отвечает. Попробуйте другой сервер или напишите нам через «Обратную связь».';
+        } else if (status && status.running && /Connect OK/.test(log)) {
+            help.textContent = 'Всё работает. Можно пользоваться Jarvis WG.';
+        } else {
+            help.textContent = 'Не удалось завершить проверку. Откройте подробности и отправьте их разработчику.';
+        }
+    });
+
+    setTimeout(function () { if (container) container.focus(); }, 50);
+    window.removeEventListener('keydown', terminalScrollListener);
+    window.addEventListener('keydown', terminalScrollListener);
+    modal.onclick = function () { if (container && document.activeElement !== container) container.focus(); };
+}
+
+document.getElementById('rerunDiag').addEventListener('click', function () { openDiagnosticsModal(); });
+
+function closeDiagnosticsModal() {
+    window.isDiagOpen = false;
+    window.isActionBlocked = true; 
+    
+    var modal = document.getElementById('diagModal');
+    var vpnBtn = document.getElementById('btnToggle');
+    
+    if(modal) modal.style.display = 'none';
+    window.removeEventListener('keydown', terminalScrollListener);
+    
+    if (document.activeElement) document.activeElement.blur(); 
+    
+    setTimeout(() => {
+        if (vpnBtn) vpnBtn.focus();
+    }, 50);
+
+    if (window.actionBlockTimer) clearTimeout(window.actionBlockTimer);
+    window.actionBlockTimer = setTimeout(() => {
+        window.isActionBlocked = false;
+    }, 800);
+}
+
+function terminalScrollListener(event) {
+    if (!window.isDiagOpen) return;
+    var logBox = document.getElementById('diagLogTextModal');
+
+    if (event.keyCode === 38 || event.key === 'ArrowUp') {
+        event.preventDefault(); 
+        event.stopPropagation();
+        if(logBox) logBox.scrollTop -= 50; 
+    } else if (event.keyCode === 40 || event.key === 'ArrowDown') {
+        event.preventDefault(); 
+        event.stopPropagation();
+        if(logBox) logBox.scrollTop += 50; 
+    }
+}
+</script>
+
+<script>
+/* SPLIT: переключатель режима туннеля (весь трафик / только YouTube) */
+(function(){
+  var seg = document.getElementById('modeSeg');
+  if (!seg) return;
+  var btns = Array.prototype.slice.call(seg.querySelectorAll('.mode-btn'));
+  function setActive(m){ btns.forEach(function(b){ b.classList.toggle('active', b.getAttribute('data-mode')===m); }); }
+  function refresh(){ try { fetch(API_URL+'/status').then(function(r){return r.json();}).then(function(d){ if(d && d.mode) setActive(d.mode); }).catch(function(){}); } catch(e){} }
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      var m = b.getAttribute('data-mode');
+      apiCall('/set-mode','POST',{mode:m}).then(function(d){
+        if (d && d.success){ setActive(m); showToast('Режим: '+(m==='split'?'только YouTube':'весь трафик'),'info'); }
+        else showToast('Не удалось сменить режим','error');
+      });
+    });
+  });
+  setInterval(refresh, 4000);
+  refresh();
+})();
+</script>
+
+</body>
+</html>

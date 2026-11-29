@@ -1,0 +1,23 @@
+{
+  "id": "com.proxytune",
+  "version": "3.0.12",
+  "vendor": "DIM",
+  "type": "web",
+  "main": "index.html",
+  "title": "Jarvis VPN",
+  "appDescription": "WG + ПРЯМЫЕ ССЫЛКИ ИЗ TELEGRAM · XRAY + AMNEZIA WG",
+  "icon": "icon-v6.png",
+  "uiRevision": "3",
+  "resolution": "1920x1080",
+  "bgColor": "#0f1115",
+  "transparent": false,
+  "requiredMemory": 64,
+  "handlesAppClose": false,
+  "allowNative": true,
+  "requiredPermissions": [
+    "application.management"
+  ],
+  "services": [
+    "com.proxytune.service"
+  ]
+}
