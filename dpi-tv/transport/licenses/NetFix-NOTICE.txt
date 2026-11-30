@@ -1,0 +1,13 @@
+NetFix Mobile
+Copyright (C) 2026 rupleide (https://github.com/rupleide)
+
+This product includes software developed by rupleide.
+Original desktop repository: https://github.com/rupleide/NetFix
+Telegram: https://t.me/NetFixRuBi
+
+Third-party components:
+- byedpi: copyright (c) 2024 hufrea, MIT License (https://github.com/hufrea/byedpi)
+- hev-socks5-tunnel: copyright (c) 2022 hev (heiher), MIT License (https://github.com/heiher/hev-socks5-tunnel)
+- ByeByeDPI: copyright romanvht (https://github.com/romanvht/ByeByeDPI)
+- tg-ws-proxy-android: copyright amurcanov (https://github.com/amurcanov/tg-ws-proxy-android)
+- tg-ws-proxy: copyright Flowseal (https://github.com/Flowseal/tg-ws-proxy)

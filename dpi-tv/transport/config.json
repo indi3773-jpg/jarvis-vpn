@@ -1,0 +1,29 @@
+{
+  "version": "1.0.5",
+  "transport": "dns-sni",
+  "mode": "youtube",
+  "dnsHost": "127.0.0.2",
+  "dnsPort": 53,
+  "httpPort": 80,
+  "httpsPort": 443,
+  "upstreamDns": ["192.168.3.1"],
+  "proxyHost": "127.0.0.1",
+  "proxyPort": 1080,
+  "statusFile": "/tmp/jarvis-dpi/status.json",
+  "domains": [
+    "youtube.com",
+    "youtu.be",
+    "youtube-nocookie.com",
+    "googlevideo.com",
+    "ytimg.com",
+    "ggpht.com",
+    "gstatic.com",
+    "google.com",
+    "googleapis.com",
+    "googleusercontent.com",
+    "googlesyndication.com",
+    "googleadservices.com",
+    "gvt1.com",
+    "gvt2.com"
+  ]
+}

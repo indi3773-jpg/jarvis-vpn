@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jarvis DPI TV</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <div class="app-shell">
+    <aside class="rail" aria-label="Главное меню">
+      <div class="brand" aria-label="Jarvis DPI TV">
+        <span class="brand-orb"></span>
+        <span class="brand-name">JARVIS</span>
+        <span class="brand-tv">DPI TV</span>
+      </div>
+      <nav class="rail-nav">
+        <button class="rail-item selected" type="button" data-page="home" aria-label="Главная">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21h-6v-7H9v7H3z"/></svg>
+          <span>Главная</span>
+        </button>
+        <button class="rail-item" type="button" data-page="strategies" aria-label="Стратегии">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h16M8 3v4M16 10v4M10 17v4"/></svg>
+          <span>Стратегии</span>
+        </button>
+        <button class="rail-item" type="button" data-page="settings" aria-label="Настройки">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>Настройки</span>
+        </button>
+        <button class="rail-item" type="button" data-page="info" aria-label="Информация">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2zm0-8h-2V7h2z"/></svg>
+          <span>Инфо</span>
+        </button>
+      </nav>
+      <div class="rail-footer">
+        <span class="rail-dot" id="railDot"></span>
+        <span id="railState">Проверка</span>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="network-pill" id="networkPill">
+          <span class="network-icon"></span>
+          <span id="networkLabel">Сеть не определена</span>
+        </div>
+        <div class="topbar-meta">
+          <span class="transport-label">DNS · SNI · ByeDPI</span>
+          <span class="version-label">1.1.2</span>
+        </div>
+      </header>
+
+      <section class="page active" id="page-home" data-page-panel="home">
+        <div class="home-hero glass">
+          <div class="hero-copy">
+            <div class="eyebrow"><span></span> YOUTUBE + GOOGLE</div>
+            <h1>Свободный<br><span>поток.</span></h1>
+            <p class="hero-description">Обход блокировки YouTube на телевизоре. Работает локально и не меняет маршруты всей сети.</p>
+            <div class="connection-state">
+              <span class="state-dot" id="stateDot"></span>
+              <div>
+                <strong id="stateTitle">Проверка состояния</strong>
+                <span id="stateSubtitle">Подключение к службе</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="orb-zone">
+            <button class="orb-button" id="powerButton" type="button" aria-label="Включить DPI">
+              <span class="orb-halo"></span>
+              <span class="orb-globe">
+                <svg viewBox="0 0 200 200" aria-hidden="true">
+                  <defs>
+                    <radialGradient id="ocean" cx="35%" cy="25%" r="80%">
+                      <stop offset="0" stop-color="#2b2b31"/>
+                      <stop offset=".64" stop-color="#17171b"/>
+                      <stop offset="1" stop-color="#09090b"/>
+                    </radialGradient>
+                    <clipPath id="globeClip"><circle cx="100" cy="100" r="82"/></clipPath>
+                  </defs>
+                  <circle cx="100" cy="100" r="82" fill="url(#ocean)"/>
+                  <g clip-path="url(#globeClip)" fill="none" stroke="#8b8b97" stroke-width="1.2" opacity=".48">
+                    <ellipse cx="100" cy="100" rx="38" ry="82"/>
+                    <ellipse cx="100" cy="100" rx="66" ry="82"/>
+                    <ellipse cx="100" cy="100" rx="82" ry="30"/>
+                    <ellipse cx="100" cy="100" rx="82" ry="60"/>
+                    <path d="M18 100h164M26 64h148M26 136h148"/>
+                    <path d="M42 38c18 14 30 14 46 2s28-9 39 4 20 14 34 3M30 151c19-15 31-12 43-1s26 13 38 1 24-12 36-3M55 21c8 9 14 12 25 11s17-7 28-3M48 181c9-10 18-13 29-8s19 5 29-2"/>
+                  </g>
+                  <circle cx="100" cy="100" r="82" fill="none" stroke="#d4d4d8" stroke-opacity=".16" stroke-width="2"/>
+                </svg>
+              </span>
+              <span class="orb-core">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v10M6.3 5.7a9 9 0 1 0 11.4 0"/></svg>
+              </span>
+              <span class="orb-scan"></span>
+            </button>
+            <div class="orb-caption">
+              <strong id="orbTitle">Включить</strong>
+              <span id="orbSubtitle">нажмите, чтобы начать</span>
+            </div>
+            <div class="hero-actions">
+              <button class="button secondary" id="reconnectButton" type="button" disabled>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5M6.1 8a7 7 0 0 1 11.6-2L20 8M4 16l2.3 2A7 7 0 0 0 18 16"/></svg>
+                Переподключить
+              </button>
+              <button class="button primary" id="youtubeButton" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                YouTube
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="stat-grid">
+          <article class="stat-card glass">
+            <div class="stat-icon blue">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8.5a14 14 0 0 1 18 0M6.5 12a9 9 0 0 1 11 0M10 15.5a4 4 0 0 1 4 0"/><circle cx="12" cy="19" r="1.2" fill="currentColor" stroke="none"/></svg>
+            </div>
+            <div><span class="stat-label">Сеть</span><strong id="networkStat">—</strong><small>Роутер телевизора</small></div>
+          </article>
+          <article class="stat-card glass">
+            <div class="stat-icon amber">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"/></svg>
+            </div>
+            <div><span class="stat-label">Задержка до роутера</span><strong id="latencyStat">—</strong><small>Чем меньше, тем лучше</small></div>
+          </article>
+          <article class="stat-card glass strategy-stat">
+            <div class="stat-icon violet">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9z"/></svg>
+            </div>
+            <div><span class="stat-label">Активная стратегия</span><strong id="strategyStat">Загрузка…</strong><small id="strategyArgs">—</small></div>
+          </article>
+        </div>
+
+        <article class="transport-card glass">
+          <div class="transport-head">
+            <div><span class="section-kicker">ТОЛЬКО YOUTUBE И GOOGLE</span><h2>Как работает обход</h2><p class="transport-note">Остальные сайты открываются напрямую, без обхода.</p></div>
+            <span class="status-badge" id="transportBadge">Выключен</span>
+          </div>
+          <div class="transport-flow">
+            <div><span class="flow-index">01</span><strong>DNS</strong><small class="flow-role">находит YouTube</small><small class="flow-address">127.0.0.2:53</small></div>
+            <span class="flow-arrow"></span>
+            <div><span class="flow-index">02</span><strong>SNI proxy</strong><small class="flow-role">подбирает адрес</small><small class="flow-address">127.0.0.1:443</small></div>
+            <span class="flow-arrow"></span>
+            <div><span class="flow-index">03</span><strong>SOCKS5</strong><small class="flow-role">передаёт трафик</small><small class="flow-address">127.0.0.1:1080</small></div>
+            <span class="flow-arrow"></span>
+            <div><span class="flow-index">04</span><strong>ByeDPI</strong><small class="flow-role">обходит блокировку</small><small class="flow-address">static armv7l</small></div>
+          </div>
+        </article>
+
+        <article class="support-banner glass">
+          <div class="support-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 5.6a5.5 5.5 0 0 0-7.8 0L12 6.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 22l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+          </div>
+          <div class="support-copy">
+            <span class="section-kicker">СПАСИБО ЗА ПОДДЕРЖКУ</span>
+            <h2>Приложение остаётся бесплатным</h2>
+            <p>Если Jarvis DPI TV вернул вам YouTube, можно отблагодарить разработчика.</p>
+          </div>
+          <button class="button support-button" id="donateButton" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 5.6a5.5 5.5 0 0 0-7.8 0L12 6.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 22l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+            Отблагодарить
+          </button>
+        </article>
+      </section>
+
+      <section class="page" id="page-strategies" data-page-panel="strategies">
+        <div class="page-heading">
+          <div><span class="section-kicker">JARVIS DPI TV 1.1.2</span><h1>Стратегии</h1><p>Проверка и рейтинг по задержке YouTube.</p></div>
+          <div class="heading-actions">
+            <button class="button secondary" id="verifyButton" type="button">Проверить активную</button>
+            <button class="button secondary" id="customButton" type="button">Своя стратегия</button>
+            <button class="button primary" id="scanButton" type="button">Сканировать</button>
+          </div>
+        </div>
+
+        <div class="scan-banner glass" id="scanBanner" hidden>
+          <div class="scan-copy"><strong id="scanTitle">Сканирование…</strong><span id="scanDetail">Подготовка</span></div>
+          <div class="scan-track"><span id="scanProgress"></span></div>
+          <button class="icon-button" id="scanStopButton" type="button" aria-label="Остановить сканирование">×</button>
+        </div>
+
+        <div class="strategy-toolbar">
+          <div class="filter-chips" role="group" aria-label="Фильтр стратегий">
+            <button class="chip selected" type="button" data-filter="all">Все</button>
+            <button class="chip" type="button" data-filter="favorites">Избранное</button>
+            <button class="chip" type="button" data-filter="results">С результатами</button>
+          </div>
+          <label class="search-box"><span></span><input id="strategySearch" type="search" placeholder="Поиск по стратегии" autocomplete="off"></label>
+        </div>
+
+        <div class="strategy-list" id="strategyList"></div>
+        <div class="list-footer"><span id="strategyCount">0 стратегий</span><span>Enter — выбрать · звезда — избранное</span></div>
+      </section>
+
+      <section class="page" id="page-settings" data-page-panel="settings">
+        <div class="page-heading">
+          <div><span class="section-kicker">ПОД ВАШУ СЕТЬ</span><h1>Настройки</h1><p>DNS, автозапуск, анимация и резервная копия.</p></div>
+          <button class="button secondary" id="settingsStatusButton" type="button">Обновить состояние</button>
+        </div>
+
+        <div class="settings-grid">
+          <article class="settings-card glass">
+            <div class="card-title"><div><span class="section-kicker">DNS</span><h2>Upstream resolver</h2></div><span class="card-icon blue"></span></div>
+            <p class="card-note">Отдельный UDP socket для YouTube и Google. Выберите сервер и примените.</p>
+            <label class="field-label" for="dnsPreset">Пресет DNS</label>
+            <select id="dnsPreset" class="control"></select>
+            <div id="customDnsGroup" hidden>
+              <label class="field-label" for="customDns">IP или hostname</label>
+              <input id="customDns" class="control" type="text" placeholder="Например 1.1.2.1" autocomplete="off">
+            </div>
+            <div class="button-row">
+              <button class="button secondary" id="dnsCheckButton" type="button">Проверить DNS</button>
+              <button class="button primary" id="dnsApplyButton" type="button">Применить</button>
+            </div>
+            <div class="inline-result" id="dnsResult">Проверка ещё не выполнялась.</div>
+          </article>
+
+          <article class="settings-card glass">
+            <div class="card-title"><div><span class="section-kicker">ПОВЕДЕНИЕ</span><h2>Запуск и интерфейс</h2></div><span class="card-icon neutral"></span></div>
+            <label class="switch-row">
+              <span><strong>Автозапуск</strong><small id="autostartNote">Запускать транспорт при включении ТВ</small></span>
+              <input id="autostartToggle" type="checkbox"><i></i>
+            </label>
+            <label class="switch-row"><span><strong>Лёгкие анимации</strong><small>Меньше нагрузки на телевизор</small></span><input id="animationToggle" type="checkbox"><i></i></label>
+            <label class="switch-row"><span><strong>Режим производительности</strong><small>Быстрее обновляет состояние</small></span><input id="performanceToggle" type="checkbox"><i></i></label>
+            <div class="danger-zone">
+              <div><strong>Сброс настроек</strong><span>Остановит транспорт и вернёт значения по умолчанию.</span></div>
+              <button class="button danger" id="resetButton" type="button">Сбросить</button>
+            </div>
+          </article>
+
+          <article class="settings-card glass data-card">
+            <div class="card-title"><div><span class="section-kicker">СТРАТЕГИИ И ДАННЫЕ</span><h2>Своя стратегия и резервная копия</h2></div><span class="card-icon green"></span></div>
+            <p class="card-note">Добавьте свою стратегию или перенесите настройки на другой телевизор через JSON.</p>
+            <div class="button-row">
+              <button class="button secondary" id="settingsCustomButton" type="button">Добавить стратегию</button>
+              <button class="button secondary" id="exportButton" type="button">Экспорт JSON</button>
+              <button class="button secondary" id="importButton" type="button">Импорт JSON</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="page" id="page-info" data-page-panel="info">
+        <div class="page-heading">
+          <div><span class="section-kicker">INFO / HELP</span><h1>Jarvis DPI TV</h1><p>Локальный обход блокировки YouTube на LG webOS.</p></div>
+        </div>
+
+        <div class="info-grid">
+          <article class="info-hero glass">
+            <div class="info-logo"><span class="brand-orb"></span></div>
+            <div><span class="section-kicker">LG WEBOS 6.5.3 · ARMV7L</span><h2>Локальный обход.<br>Простой TV-интерфейс.</h2><p>DNS, SNI proxy и ByeDPI работают прямо на телевизоре. Приложение помогает открывать YouTube и Google, когда провайдер ограничивает доступ.</p></div>
+          </article>
+
+          <article class="help-card glass">
+            <div class="card-title"><div><span class="section-kicker">БЫСТРЫЙ СТАРТ</span><h2>Как пользоваться</h2></div></div>
+            <ol class="help-steps">
+              <li><span>1</span><div><strong>Включите обход</strong><p>Нажмите большую кнопку на главной и дождитесь статуса «DPI подключён».</p></div></li>
+              <li><span>2</span><div><strong>Откройте YouTube</strong><p>Используйте кнопку YouTube на главной странице.</p></div></li>
+              <li><span>3</span><div><strong>Проверьте видео</strong><p>Запустите ролик и проверьте перемотку. Для остановки нажмите кнопку питания.</p></div></li>
+            </ol>
+          </article>
+
+          <article class="diagnostics-card glass">
+            <div class="card-title"><div><span class="section-kicker">ПОДКЛЮЧЕНИЕ</span><h2>Состояние и журналы</h2></div><button class="button secondary small" id="logsButton" type="button">Открыть логи</button></div>
+            <div class="diagnostic-summary" id="diagnosticSummary">Загрузка…</div>
+            <div class="remote-help"><strong>Пульт</strong><span>Стрелки — фокус · Enter — выбор · Back — назад/закрыть</span></div>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <section class="modal glass" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <header class="modal-header"><h2 id="modalTitle"></h2><button class="icon-button" id="modalClose" type="button" aria-label="Закрыть">×</button></header>
+      <div class="modal-body" id="modalBody"></div>
+      <footer class="modal-footer" id="modalFooter"></footer>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+  <script src="js/data.js"></script>
+  <script src="js/strategies.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

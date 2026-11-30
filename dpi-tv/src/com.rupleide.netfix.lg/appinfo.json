@@ -1,0 +1,12 @@
+{
+  "id": "com.rupleide.netfix.lg",
+  "version": "1.1.2",
+  "vendor": "Jarvis DPI TV",
+  "type": "web",
+  "main": "index.html",
+  "title": "Jarvis DPI TV",
+  "icon": "icon.png",
+  "largeIcon": "icon.png",
+  "iconColor": "#22c55e",
+  "appDescription": "Локальный обход блокировки YouTube для LG webOS"
+}

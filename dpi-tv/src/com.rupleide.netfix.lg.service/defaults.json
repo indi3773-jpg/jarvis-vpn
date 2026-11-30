@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "activeStrategy": "-o1 -a1 -r-5+se",
+  "customStrategies": [],
+  "favorites": [],
+  "dns": {
+    "preset": "router",
+    "custom": ""
+  },
+  "performanceMode": true,
+  "liteAnimations": true,
+  "scanResults": []
+}
