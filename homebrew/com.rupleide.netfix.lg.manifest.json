@@ -1,0 +1,15 @@
+{
+  "id": "com.rupleide.netfix.lg",
+  "version": "1.1.2",
+  "type": "web",
+  "title": "Jarvis DPI TV",
+  "appDescription": "Локальный обход DPI для YouTube на LG webOS: ByeDPI, 85 стратегий, без VPN-сервера.",
+  "iconUri": "https://raw.githubusercontent.com/indi3773-jpg/jarvis-vpn/main/docs/dpi-tv-icon.png",
+  "sourceUrl": "https://github.com/indi3773-jpg/jarvis-vpn",
+  "rootRequired": true,
+  "ipkUrl": "https://raw.githubusercontent.com/indi3773-jpg/jarvis-vpn/main/releases/com.rupleide.netfix.lg_1.1.2_all.ipk",
+  "ipkHash": {
+    "sha256": "76c4a03c5e7da8db0f98d6a0332e8c0617522b8dbe45809fed76f88e14489a70"
+  },
+  "ipkSize": 348246
+}

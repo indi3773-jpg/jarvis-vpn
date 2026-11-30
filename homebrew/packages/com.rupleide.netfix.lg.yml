@@ -1,0 +1,41 @@
+title: Jarvis DPI TV
+iconUri: https://raw.githubusercontent.com/indi3773-jpg/jarvis-vpn/main/docs/dpi-tv-icon.png
+manifestUrl: https://raw.githubusercontent.com/indi3773-jpg/jarvis-vpn/main/homebrew/com.rupleide.netfix.lg.manifest.json
+category: system
+pool: main
+requirements:
+  webosRelease: '>=4.0'
+shortDescription: Обход DPI для YouTube на телевизоре — локально, без VPN-сервера
+description: |
+  # Jarvis DPI TV
+
+  Локальный обход DPI-блокировок YouTube для LG webOS. Работает на самом телевизоре: без VPN-сервера, подписок и аккаунтов.
+
+  - Транспорт: DNS 127.0.0.2:53 → SNI-прокси → SOCKS5 ByeDPI
+  - 85 встроенных стратегий из NetFix Mobile 1.0.7 и локальный скан на ТВ
+  - Разделы Home, Strategies, Settings, Info с крупным D-pad-фокусом
+  - Избранное, диагностика простым языком, экспорт/импорт настроек
+  - Автозапуск после включения ТВ
+  - Донат с QR-кодом
+
+  **Требуются root-права и Homebrew Channel.**
+
+  Проверено на LG webOS 6.5.3 (armv7l): запуск/остановка, DNS-цепочка, воспроизведение YouTube через ByeDPI, автозапуск и полный DNS rollback.
+
+  Приложение экспериментальное. Одновременно запускайте только один DPI-клиент: у Jarvis DPI TV и Jarvis DPI 1.0.5 общий транспортный контур.
+
+  Лицензия: GPL-3.0 (порт идей и стратегий NetFix Mobile, https://github.com/rupleide/NetFix). ByeDPI — MIT.
+
+  Исходники и сборка: https://github.com/indi3773-jpg/jarvis-vpn/tree/main/dpi-tv
+  Обратная связь: https://t.me/Meg_Di
+screenshots:
+  - url: https://raw.githubusercontent.com/indi3773-jpg/jarvis-vpn/main/docs/dpi-tv-home.png
+    caption: Главный экран
+  - url: https://raw.githubusercontent.com/indi3773-jpg/jarvis-vpn/main/docs/dpi-tv-strategies.png
+    caption: Стратегии
+  - url: https://raw.githubusercontent.com/indi3773-jpg/jarvis-vpn/main/docs/dpi-tv-settings.png
+    caption: Настройки
+  - url: https://raw.githubusercontent.com/indi3773-jpg/jarvis-vpn/main/docs/dpi-tv-info.png
+    caption: Диагностика
+funding:
+  github: [indi3773-jpg]

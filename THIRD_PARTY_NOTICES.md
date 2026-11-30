@@ -12,4 +12,4 @@ The lightweight application is based on the VLess+ source package (`vless.m.vpn`
 
 ## Jarvis DPI TV
 
-The DPI-TV application bundles ByeDPI (ciadpi) by hufrea under the MIT License (https://github.com/hufrea/byedpi) and incorporates strategy data and notices from NetFix Mobile by rupleide (https://github.com/rupleide/NetFix). Full notice texts are included in `dpi-tv/transport/licenses/` and inside the IPK.
+Jarvis DPI TV is a port of ideas and strategy data from NetFix Mobile by rupleide (GPL-3.0, https://github.com/rupleide/NetFix) and is distributed under GPL-3.0 (`dpi-tv/LICENSE`). It bundles ByeDPI (ciadpi) by hufrea under the MIT License (https://github.com/hufrea/byedpi). Full notice texts are included in `dpi-tv/transport/licenses/` and inside the IPK.

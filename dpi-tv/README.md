@@ -46,6 +46,7 @@ IPK появится в `artifacts/`. Установка на ТВ по telnet: 
 
 ## Компоненты и лицензии
 
+- Jarvis DPI TV распространяется по **GPL-3.0** как порт идей и стратегий NetFix Mobile: полный текст в [LICENSE](LICENSE).
 - ByeDPI (ciadpi) — MIT, https://github.com/hufrea/byedpi
 - NetFix Mobile — уведомление в [transport/licenses/NetFix-NOTICE.txt](transport/licenses/NetFix-NOTICE.txt)
 - Тексты лицензий: [transport/licenses](transport/licenses)
