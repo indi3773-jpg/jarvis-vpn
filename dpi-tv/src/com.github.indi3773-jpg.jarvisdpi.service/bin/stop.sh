@@ -2,11 +2,11 @@
 set -u
 
 BASE=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
-DATA=/tmp/netfix-lg
+DATA=/tmp/jarvisdpi-tv
 RESOLV_TARGET=/var/lib/misc/resolv.conf
 YOUTUBE_RESOLV=/var/palm/jail/youtube.leanback.v4/etc/resolv.conf
-NODE_MARKER=com.rupleide.netfix.lg.service/bin/node-proxy.js
-BYE_MARKER=com.rupleide.netfix.lg.service/bin/ciadpi-armv7l
+NODE_MARKER=com.github.indi3773-jpg.jarvisdpi.service/bin/node-proxy.js
+BYE_MARKER=com.github.indi3773-jpg.jarvisdpi.service/bin/ciadpi-armv7l
 
 node "$BASE/control.js" scan-stop >/dev/null 2>&1 || true
 

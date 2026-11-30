@@ -1,22 +1,26 @@
 {
-  "package": "C:\\Users\\DIM\\Documents\\Qoder\\2026-11-30\\96a15835\\netfix-lg-1.0.7\\artifacts\\com.rupleide.netfix.lg_1.1.2_all.ipk",
-  "size": 348246,
-  "sha256": "76c4a03c5e7da8db0f98d6a0332e8c0617522b8dbe45809fed76f88e14489a70",
-  "app_id": "com.rupleide.netfix.lg",
-  "version": "1.1.2",
+  "package": "C:\\Users\\DIM\\Documents\\Qoder\\2026-11-30\\96a15835\\netfix-lg-1.0.7\\artifacts\\com.github.indi3773-jpg.jarvisdpi_1.2.0_all.ipk",
+  "size": 374706,
+  "sha256": "d9fbfbf99f4376a60272e2039332ef4a9caafc3dd14c6ae1b22ad82f51324f91",
+  "app_id": "com.github.indi3773-jpg.jarvisdpi",
+  "version": "1.2.0",
   "binary_sha256": "7d3718901a145d03936df0aaa0c9e4d1dd657fefaf0a0b410fda7e017affaf06",
+  "icon_sha256": "866bc5e258757268cc915d6a954566a2146ac3b96d4344916579fa08a751b5e0",
+  "license_sha256": "230184f60bae2feaf244f10a8bac053c8ff33a183bcc365b4d8b876d2b7f4809",
   "netfix_commit": "ae6c5d7382ac2c4d41cd00ced0609cf68cb29f37",
   "byedpi_commit": "ba532298de7b28cfe854aea83d061369d13ca290",
   "status": "VERIFIED_ON_TV",
-  "verified_at": "2026-12-01",
-  "verification": [
-    "appInstallService statusValue:30; appinfo version 1.1.2; installed icon SHA-256 866bc5e258757268cc915d6a954566a2146ac3b96d4344916579fa08a751b5e0 matches build (JARVIS DPI wordmark)",
-    "UI pages home/strategies/settings/info: 0 runtime exceptions and 0 console errors; title Jarvis DPI TV; version label 1.1.2; no profiles, no NetFix, no 1.0.5 mentions in UI",
-    "Start via power button: running:true, dnsMounted:true, youtubeDnsMounted:true; DNS answers 127.0.0.1 via 127.0.0.2:53; listeners 127.0.0.1:80/443/1080 and 127.0.0.2:53",
-    "YouTube app launched: proxy log routed googlevideo.com:443 hosts, ByeDPI log shows desync split for rr15---sn-gvnuxaxjvh-bvwz.googlevideo.com",
-    "Stop: running:false, both resolv.conf restored to ::1/127.0.0.1, no pid files, transport ports closed",
-    "Autostart enable created /var/lib/webosbrew/init.d/99-netfix-lg with marker 'Jarvis DPI TV autostart'; disable removed it",
-    "settings.json migration removed legacy profiles/useProfiles/profileName keys from disk",
-    "TV Home process restarted to refresh cached tile icon; installed icon file on TV matches the new JARVIS DPI artwork"
-  ]
+  "verification": {
+    "tv": "LG webOS 6.5.3, armv7l",
+    "date": "2026-12-01",
+    "install": "appInstallService statusValue:30 (update); appinfo 1.2.0; registered in listApps",
+    "readback": "icon/LICENSE/NetFix-GPL-3.0/ciadpi sha256 on TV match the build",
+    "ui": "Jarvis DPI TV 1.2.0, all 4 screens, 0 JS errors",
+    "start": "running:true, dnsMounted:true, youtubeDnsMounted:true; listeners 127.0.0.1:80/443/1080 and 127.0.0.2:53",
+    "dns": "nslookup youtube.com 127.0.0.2 -> 127.0.0.1",
+    "youtube": "rr14---sn-gvnuxaxjvh-bvwz.googlevideo.com:443 routed; ByeDPI split pos=0-1 DESYNC_OOB",
+    "stop": "both resolv.conf restored, pids removed, ports closed",
+    "autostart": "enable creates /var/lib/webosbrew/init.d/99-jarvisdpi-tv with marker; disable removes it",
+    "note": "UI/transport checks were run on the same code; the final build adds only GPL-3.0 text files, reinstall and hash readback repeated"
+  }
 }

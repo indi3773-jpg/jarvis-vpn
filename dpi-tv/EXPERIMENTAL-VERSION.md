@@ -1,4 +1,4 @@
-# Jarvis DPI TV 1.1.2 — TV-first сборка для LG webOS
+# Jarvis DPI TV 1.2.0 — TV-first сборка для LG webOS
 
 Дата: **1 декабря 2026**. Статус: **собрана, установлена и проверена на реальном телевизоре; ожидает вашего подтверждения как новая рабочая версия**.
 
@@ -9,12 +9,12 @@
 | Параметр | Значение |
 |---|---|
 | Название | Jarvis DPI TV |
-| App ID (не менялся для обновляемости) | `com.rupleide.netfix.lg` |
-| Service ID | `com.rupleide.netfix.lg.service` |
-| Версия | `1.1.2` |
-| IPK | `artifacts/com.rupleide.netfix.lg_1.1.2_all.ipk` |
-| Размер | `348246` байт |
-| SHA-256 IPK | `76c4a03c5e7da8db0f98d6a0332e8c0617522b8dbe45809fed76f88e14489a70` |
+| App ID | `com.github.indi3773-jpg.jarvisdpi` |
+| Service ID | `com.github.indi3773-jpg.jarvisdpi.service` |
+| Версия | `1.2.0` |
+| IPK | `artifacts/com.github.indi3773-jpg.jarvisdpi_1.2.0_all.ipk` |
+| Размер | `374706` байт |
+| SHA-256 IPK | `d9fbfbf99f4376a60272e2039332ef4a9caafc3dd14c6ae1b22ad82f51324f91` |
 | Иконка (в пакете и на ТВ) | SHA-256 `866bc5e258757268cc915d6a954566a2146ac3b96d4344916579fa08a751b5e0` |
 | ByeDPI SHA-256 | `7d3718901a145d03936df0aaa0c9e4d1dd657fefaf0a0b410fda7e017affaf06` |
 | NetFix commit | `ae6c5d7382ac2c4d41cd00ced0609cf68cb29f37` |
@@ -22,20 +22,22 @@
 
 Повторная сборка: `python build_ipk.py` (Windows + Pillow). Скрипт пишет build-time статус `PENDING_TV_VERIFICATION`; фактическая проверка зафиксирована в `artifacts/build-manifest.json` (`VERIFIED_ON_TV`).
 
-## Что нового в 1.1.2 (относительно 1.0.12)
+## Что нового в 1.2.0 (относительно 1.1.2)
 
-### Переименование и бренд
-- Приложение называется **Jarvis DPI TV**: заголовок, бренд в rail, appinfo, иконка, экспорт, donate, все тексты. Слов «NetFix» и «1.0.5» в интерфейсе нет (проверено поиском по DOM: 0 совпадений).
-- Иконка нарисована заново: графитовый фон, зелёное кольцо, сетка глобуса, белый символ питания и надпись **JARVIS DPI** внизу. Лаунчер ТВ перезапущен, плитка показывает новый файл (SHA-256 установленной иконки совпадает со сборкой).
-- В правом верхнем углу теперь просто `1.1.2`, без слова «experimental».
+### Обязательное переименование Package ID
+- Homebrew-каталог webOS требует, чтобы Package ID принадлежал домену автора или начинался с `com.github.<user>.`. Старый `com.rupleide.netfix.lg` — домен апстрима NetFix, поэтому заявку с ним отклонили.
+- Новый ID: `com.github.indi3773-jpg.jarvisdpi`; service — `com.github.indi3773-jpg.jarvisdpi.service`; версия `1.2.0`.
+- Переименование прошло по всему коду: `appinfo.json`, `control.js`, `start.sh`, `stop.sh`, `scan.js`, `launch-bye.js`, `app.js`, роль Luna, `install_tv.py`.
+- Пути данных: настройки `/var/prefs/com.github.indi3773-jpg.jarvisdpi`, состояние `/tmp/jarvisdpi-tv`, автозапуск `/var/lib/webosbrew/init.d/99-jarvisdpi-tv`.
+- Новая версия ставится рядом со старой `com.rupleide.netfix.lg` 1.1.2 и не конфликтует с ней: у каждого свои prefs, временные файлы, автозапуск и процессы.
 
-### Интерфейс
-- Убраны квадратные ореолы фокуса. У кнопок, select и переключателей — аккуратная скруглённая рамка с мягким свечением; круглый ореол остался только у большой кнопки питания.
-- Шестерёнка «Настройки» заменена на симметричную иконку; звёздочки и галочки в «Стратегиях» отцентрованы (проверено замером на ТВ: dx 0.5 px, dy 0).
-- Вкладка «Профили» удалена полностью: из UI, настроек, импорта/экспорта и service-логики. В `settings.json` старые ключи `profiles/useProfiles/profileName` вычищаются автоматически при первом чтении.
-- «Лёгкие анимации» остались на месте (в карточке «Поведение»).
-- «Состояние и журналы» в Info переписаны простым языком: «Транспорт включён», «DNS телевизора — через обход / напрямую», «Родной DNS — системный, автоматически» и т. п. Служебные `::1, 127.0.0.1` больше не выглядят загадочно.
-- Заголовок на главной: «Обход блокировки YouTube на телевизоре. Работает локально и не меняет маршруты всей сети».
+### Лицензионная чистота (для Homebrew)
+- В IPK добавлен `LICENSE` (GPL-3.0) и `transport/licenses/NetFix-GPL-3.0.txt` — проект наследует лицензию NetFix Mobile (GPL-3.0), ByeDPI распространяется по MIT (уведомление в IPK).
+- В `prerm` добавлена очистка автозапуска `99-jarvisdpi-tv` при удалении пакета.
+
+### Прочее
+- `install_tv.py`: загрузка IPK чанками по 256 байт base64 с таймаутом 30 с — исправлен TimeoutError на медленном telnet при длинных чанках.
+- Иконка, UI и функции не менялись относительно 1.1.2: JARVIS DPI на иконке, четыре экрана, 85 стратегий, автозапуск, donate.
 
 ## Что включено
 
@@ -45,7 +47,7 @@
 - 85 встроенных стратегий, сканирование и проверка через отдельный SOCKS-порт `19080`.
 - Избранное, своя стратегия с валидацией, JSON export/import вручную.
 - DNS-пресеты и проверка DNS.
-- Автозапуск через `/var/lib/webosbrew/init.d/99-netfix-lg` (маркер `Jarvis DPI TV autostart`).
+- Автозапуск через `/var/lib/webosbrew/init.d/99-jarvisdpi-tv` (маркер `Jarvis DPI TV autostart`).
 - Диагностика, журналы, сброс настроек, окно благодарности с QR.
 
 ## Транспорт
@@ -54,29 +56,28 @@
 - Bind mounts: `/var/lib/misc/resolv.conf` и `/var/palm/jail/youtube.leanback.v4/etc/resolv.conf`.
 - Через обход идут только YouTube/Google-домены; остальное — напрямую.
 - Одновременно допускается только один транспорт: Jarvis DPI TV не запускается поверх активной Jarvis 1.0.5 и не трогает её DNS/процессы.
-- Стандартная стратегия: `-o1 -a1 -r-5+se`. Настройки: `/var/prefs/com.rupleide.netfix.lg/settings.json`, состояние: `/tmp/netfix-lg`.
+- Стандартная стратегия: `-o1 -a1 -r-5+se`. Настройки: `/var/prefs/com.github.indi3773-jpg.jarvisdpi/settings.json`, состояние: `/tmp/jarvisdpi-tv`.
 
 ## Проверка на ТВ (LG webOS 6.5.3, armv7l)
 
 ### Установка и readback
 - `appInstallService` → `statusValue:30`, приложение зарегистрировано в `listApps`.
-- `appinfo.json` на ТВ — версия `1.1.2`; `icon.png` совпадает с локальным по SHA-256.
+- `appinfo.json` на ТВ — версия `1.2.0`; `icon.png` совпадает с локальным по SHA-256.
+- Финальная пересборка с лицензионными файлами переустановлена поверх: снова `statusValue:30`, хэши `LICENSE`, `NetFix-GPL-3.0.txt` и `ciadpi-armv7l` на ТВ совпали со сборкой.
 - Особенности installer: возможен `INSTALL_EXIT=missing` при успехе; Luna role создаётся fallback-скриптом (`role_fallback=created`).
 
 ### UI и стабильность
-- Проход по всем четырём экранам: 0 runtime-исключений, 0 ошибок консоли.
-- Заголовок `Jarvis DPI TV`, версия `1.1.2`, слово «experimental» отсутствует.
-- Фокус: select и переключатели получают скруглённую рамку, квадратных ореолов нет (скриншоты `tv-110-focus-*.png`).
+- Заголовок `Jarvis DPI TV | 1.2.0`, проход по всем четырём экранам: 0 JS-ошибок (`window.__errs = []`).
+- Фокус: скруглённая рамка у select и переключателей, квадратных ореолов нет.
 
 ### Start / YouTube / Stop
-- Включение кнопкой питания: `running:true`, `dnsMounted:true`, `youtubeDnsMounted:true`; `resolv.conf` → `127.0.0.2`; слушают `127.0.0.1:80/443/1080` и `127.0.0.2:53`.
-- `nslookup www.youtube.com` и `rr1---sn-4g5e6nzz.googlevideo.com` на ТВ возвращают `127.0.0.1` — DNS-цепочка работает.
-- Запуск YouTube: в журнале прокси реальные маршруты `googlevideo.com:443` (rr2/rr15/eligibility-panelresearch), в журнале ByeDPI — desync-сплит для `rr15---sn-gvnuxaxjvh-bvwz.googlevideo.com`. Повторная проверка воспроизведения и перемотки полным циклом выполнялась на 1.0.12; транспорт в 1.1.x не менялся.
+- Включение кнопкой питания: `running:true`, оба DNS смонтированы; слушают `127.0.0.1:80/443/1080` и `127.0.0.2:53`; `resolv.conf` → `127.0.0.2`.
+- `nslookup youtube.com 127.0.0.2` на ТВ возвращает `127.0.0.1` — DNS-цепочка работает.
+- Запуск YouTube: в журнале прокси реальный маршрут `rr14---sn-gvnuxaxjvh-bvwz.googlevideo.com:443`, в журнале ByeDPI — desync-сплит `pos=0-1, m: DESYNC_OOB`.
 - Выключение: `running:false`, оба `resolv.conf` вернулись к `::1/127.0.0.1`, PID-файлы удалены, порты транспорта закрыты.
 
 ### Автозапуск и настройки
-- Включение создаёт `99-netfix-lg` с маркером `Jarvis DPI TV autostart`; выключение удаляет файл.
-- `settings.json` после миграции не содержит `profiles/useProfiles/profileName`.
+- Включение создаёт `/var/lib/webosbrew/init.d/99-jarvisdpi-tv` с маркером `Jarvis DPI TV autostart`; выключение удаляет файл.
 
 ## Ограничения
 
@@ -92,13 +93,13 @@
 
 ## Скриншоты (artifacts/)
 
-- `tv-112-home.png` — главная, обход включён;
-- `tv-112-strategies.png` — стратегии с центрированными звёздочками;
-- `tv-112-settings.png` — настройки без профилей;
-- `tv-112-info.png` — понятная диагностика;
-- `tv-110-focus-select.png`, `tv-110-focus-switch.png`, `tv-110-focus-orb.png` — фокусные рамки;
-- `tv-112-home-running.png`, `tv-112-home-final.png` и кадры YouTube — проверки 1.0.12, транспорт тот же.
+- `tv-120-home.png` — главная;
+- `tv-120-running.png` — обход включён;
+- `tv-120-strategies.png` — стратегии;
+- `tv-120-settings.png` — настройки;
+- `tv-120-info.png` — инфо и журналы;
+- `tv-112-*`, `tv-110-focus-*` — проверки внешнего вида 1.1.x (не менялись в 1.2.0).
 
 ## Итог
 
-Jarvis DPI TV 1.1.2 проверен на реальном ТВ: интерфейс, переименование, новая иконка, фокусы, start/stop, автозапуск, миграция настроек, полный DNS rollback. Эталоном до вашего подтверждения остаётся Jarvis DPI 1.0.5.
+Jarvis DPI TV 1.2.0 проверен на реальном ТВ: установка под новым ID, интерфейс, start/stop, DNS-цепочка, маршрутизация YouTube, полный rollback и автозапуск. Эталоном до вашего подтверждения остаётся Jarvis DPI 1.0.5.

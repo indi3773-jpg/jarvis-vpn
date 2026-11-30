@@ -8,8 +8,8 @@ const path = require('path');
 const strategy = require('./strategy');
 const probe = require('./probe');
 
-const DATA = '/tmp/netfix-lg';
-const PREFS = '/var/prefs/com.rupleide.netfix.lg';
+const DATA = '/tmp/jarvisdpi-tv';
+const PREFS = '/var/prefs/com.github.indi3773-jpg.jarvisdpi';
 const SETTINGS_FILE = path.join(PREFS, 'settings.json');
 const DEFAULTS_FILE = path.join(__dirname, '..', 'defaults.json');
 const RUNTIME_FILE = path.join(DATA, 'config.json');
@@ -19,7 +19,7 @@ const HOST_RESOLV = '/var/lib/misc/resolv.conf';
 const YOUTUBE_RESOLV = '/var/palm/jail/youtube.leanback.v4/etc/resolv.conf';
 const JARVIS_STATUS = '/tmp/jarvis-dpi/status.json';
 const AUTOSTART_DIR = '/var/lib/webosbrew/init.d';
-const AUTOSTART_FILE = path.join(AUTOSTART_DIR, '99-netfix-lg');
+const AUTOSTART_FILE = path.join(AUTOSTART_DIR, '99-jarvisdpi-tv');
 const AUTOSTART_MARKER = 'Jarvis DPI TV autostart';
 
 function readJson(file, fallback) {
@@ -170,7 +170,7 @@ function autostartScript() {
     '# ' + AUTOSTART_MARKER,
     'PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin',
     'export PATH',
-    'mkdir -p /tmp/netfix-lg',
+    'mkdir -p /tmp/jarvisdpi-tv',
     '(',
     '  i=0',
     '  while [ "$i" -lt 60 ]; do',
@@ -186,13 +186,13 @@ function autostartScript() {
     '    echo "$(date) Other DPI transport active, skip"',
     '    exit 0',
     '  fi',
-    '  if [ -f /tmp/netfix-lg/status.json ] && grep -q \'"running":true\' /tmp/netfix-lg/status.json 2>/dev/null; then',
+    '  if [ -f /tmp/jarvisdpi-tv/status.json ] && grep -q \'"running":true\' /tmp/jarvisdpi-tv/status.json 2>/dev/null; then',
     '    exit 0',
     '  fi',
     '  if [ -x ' + shellQuote(start) + ' ]; then',
     '    /bin/sh ' + shellQuote(start),
     '  fi',
-    ') >> /tmp/netfix-lg/autostart.log 2>&1 &',
+    ') >> /tmp/jarvisdpi-tv/autostart.log 2>&1 &',
     'exit 0',
     ''
   ].join('\n');
@@ -339,7 +339,7 @@ async function prepare() {
   }
 
   const config = {
-    version: '1.1.2',
+    version: '1.2.0',
     transport: 'dns-sni',
     mode: 'youtube',
     dnsHost: '127.0.0.2',
@@ -374,14 +374,14 @@ async function status() {
   const runtime = readJson(RUNTIME_FILE, null);
   const state = readJson(STATUS_FILE, null);
   const nodeAlive = !!(state && state.running && pidAlive(state.pid));
-  const byeAlive = pidMatches(path.join(DATA, 'byedpi.pid'), 'com.rupleide.netfix.lg.service/bin/ciadpi-armv7l');
+  const byeAlive = pidMatches(path.join(DATA, 'byedpi.pid'), 'com.github.indi3773-jpg.jarvisdpi.service/bin/ciadpi-armv7l');
   const hostMounted = ownMount(HOST_RESOLV);
   const youtubeRequired = fs.existsSync(YOUTUBE_RESOLV);
   const youtubeMounted = ownMount(YOUTUBE_RESOLV);
   const running = nodeAlive && byeAlive && hostMounted && (!youtubeRequired || youtubeMounted);
   return {
     running: running,
-    version: '1.1.2',
+    version: '1.2.0',
     transport: 'dns-sni',
     mode: 'youtube',
     network: network,

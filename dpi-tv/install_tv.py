@@ -9,7 +9,7 @@ import telnetlib
 import time
 from pathlib import Path
 
-APP_ID = "com.rupleide.netfix.lg"
+APP_ID = "com.github.indi3773-jpg.jarvisdpi"
 
 
 class Tv:
@@ -65,10 +65,10 @@ def main() -> None:
             print("reuse_sha256=" + digest)
         else:
             tv.command("rm -f " + remote)
-            chunk_size = 512
+            chunk_size = 256
             for offset in range(0, len(encoded), chunk_size):
                 chunk = encoded[offset : offset + chunk_size].decode("ascii")
-                tv.command("printf '%s' '" + chunk + "' >> " + remote + ".b64", timeout=15)
+                tv.command("printf '%s' '" + chunk + "' >> " + remote + ".b64", timeout=30)
             result = tv.command(
                 "base64 -d " + remote + ".b64 > " + remote
                 + " && rm -f " + remote + ".b64 && sha256sum " + remote,

@@ -4,7 +4,7 @@ const fs = require('fs');
 const path = require('path');
 const probe = require('./probe');
 
-const DATA = '/tmp/netfix-lg';
+const DATA = '/tmp/jarvisdpi-tv';
 const INPUT = path.join(DATA, 'scan-input.json');
 const OUTPUT = path.join(DATA, 'scan.json');
 

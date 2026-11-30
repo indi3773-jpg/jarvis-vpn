@@ -16,9 +16,9 @@ ROOT = Path(__file__).resolve().parent
 SRC = ROOT / "src"
 BUILD = ROOT / "build"
 ARTIFACTS = ROOT / "artifacts"
-APP_ID = "com.rupleide.netfix.lg"
-SERVICE_ID = "com.rupleide.netfix.lg.service"
-VERSION = "1.1.2"
+APP_ID = "com.github.indi3773-jpg.jarvisdpi"
+SERVICE_ID = "com.github.indi3773-jpg.jarvisdpi.service"
+VERSION = "1.2.0"
 UPSTREAM = ROOT / "upstream/NetFixMobile-1.0.7"
 STRATEGY_SOURCE = UPSTREAM / "app/src/main/java/com/rupleide/netfix/core/dpibypass/StrategyTester.kt"
 
@@ -226,6 +226,9 @@ def main() -> None:
     licenses.mkdir()
     shutil.copy2(ROOT / "transport/licenses/byedpi-LICENSE.txt", licenses / "byedpi-LICENSE.txt")
     shutil.copy2(ROOT / "transport/licenses/NetFix-NOTICE.txt", licenses / "NetFix-NOTICE.txt")
+    shutil.copy2(ROOT / "transport/licenses/NetFix-GPL-3.0.txt", licenses / "NetFix-GPL-3.0.txt")
+    # Полный текст GPL-3.0 кладём и в каталог приложения — требование лицензии NetFix
+    shutil.copy2(ROOT / "transport/licenses/NetFix-GPL-3.0.txt", app_target / "LICENSE")
 
     for script in (service_target / "bin/start.sh", service_target / "bin/stop.sh", service_target / "bin/ciadpi-armv7l"):
         script.chmod(0o755)
@@ -277,7 +280,7 @@ def main() -> None:
         f"  /bin/sh /media/developer/apps/usr/palm/services/{SERVICE_ID}/bin/stop.sh >/dev/null 2>&1 || true\n"
         "fi\n"
         "case \"$1\" in\n"
-        "  remove|purge) rm -f /var/lib/webosbrew/init.d/99-netfix-lg ;;\n"
+        "  remove|purge) rm -f /var/lib/webosbrew/init.d/99-jarvisdpi-tv ;;\n"
         "esac\n"
         f"rm -f /var/palm/ls2-dev/roles/pub/{APP_ID}.json\n"
         "exit 0\n",

@@ -2,7 +2,7 @@
 set -eu
 
 BASE=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
-DATA=/tmp/netfix-lg
+DATA=/tmp/jarvisdpi-tv
 RESOLV_TARGET=/var/lib/misc/resolv.conf
 YOUTUBE_RESOLV=/var/palm/jail/youtube.leanback.v4/etc/resolv.conf
 

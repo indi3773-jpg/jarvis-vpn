@@ -1,16 +1,16 @@
-# Jarvis DPI TV 1.1.2
+# Jarvis DPI TV 1.2.0
 
 TV-first приложение обхода DPI для YouTube на LG webOS. Работает локально на телевизоре, без VPN-сервера и подписок.
 
 - Платформа: LG webOS 6.5.3, armv7l (нужны root и Homebrew Channel).
-- Package ID: `com.rupleide.netfix.lg` (сохранён для обновлений с прежних сборок).
+- Package ID: `com.github.indi3773-jpg.jarvisdpi` (новый ID по требованию Homebrew-каталога; ставится рядом с прежней сборкой `com.rupleide.netfix.lg`).
 - Транспорт: DNS 127.0.0.2:53 → SNI-прокси 127.0.0.1:80/443 → SOCKS5 ByeDPI 127.0.0.1:1080.
 - Стратегии: 85 встроенных из NetFix Mobile 1.0.7 + локальный скан на телевизоре.
-- IPK: [com.rupleide.netfix.lg_1.1.2_all.ipk](../releases/com.rupleide.netfix.lg_1.1.2_all.ipk)
+- IPK: [com.github.indi3773-jpg.jarvisdpi_1.2.0_all.ipk](../releases/com.github.indi3773-jpg.jarvisdpi_1.2.0_all.ipk)
 
 ## Статус
 
-Экспериментальная ветка, проверена на реальном телевизоре: установка, запуск/остановка, DNS-цепочка, YouTube-трафик через ByeDPI, автозапуск, полный DNS rollback, миграция настроек. Эталоном остаётся Jarvis DPI 1.0.5 (`com.jarvis.dpi`).
+Экспериментальная ветка, проверена на реальном телевизоре: установка под новым Package ID, запуск/остановка, DNS-цепочка, YouTube-трафик через ByeDPI, автозапуск и полный DNS rollback. Эталоном остаётся Jarvis DPI 1.0.5 (`com.jarvis.dpi`).
 
 Подробный отчёт: [EXPERIMENTAL-VERSION.md](EXPERIMENTAL-VERSION.md). Манифест сборки: [artifacts/build-manifest.json](artifacts/build-manifest.json).
 

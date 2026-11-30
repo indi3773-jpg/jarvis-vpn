@@ -1,6 +1,6 @@
 title: Jarvis DPI TV
 iconUri: https://raw.githubusercontent.com/indi3773-jpg/jarvis-vpn/main/docs/dpi-tv-icon.png
-manifestUrl: https://raw.githubusercontent.com/indi3773-jpg/jarvis-vpn/main/homebrew/com.rupleide.netfix.lg.manifest.json
+manifestUrl: https://raw.githubusercontent.com/indi3773-jpg/jarvis-vpn/main/homebrew/com.github.indi3773-jpg.jarvisdpi.manifest.json
 category: system
 pool: main
 requirements:
@@ -20,17 +20,19 @@ description: |
 
   **Требуются root-права и Homebrew Channel.**
 
-  Проверено на LG webOS 6.5.3 (armv7l): запуск/остановка, DNS-цепочка, воспроизведение YouTube через ByeDPI, автозапуск и полный DNS rollback.
+  Проверено на LG webOS 6.5.3 (armv7l): установка, запуск/остановка, DNS-цепочка, маршрутизация YouTube через ByeDPI, автозапуск и полный DNS rollback.
 
   Приложение экспериментальное. Одновременно запускайте только один DPI-клиент: у Jarvis DPI TV и Jarvis DPI 1.0.5 общий транспортный контур.
 
-  Лицензия: GPL-3.0 (порт идей и стратегий NetFix Mobile, https://github.com/rupleide/NetFix). ByeDPI — MIT.
+  Лицензия: GPL-3.0 (порт идей и стратегий NetFix Mobile, https://github.com/rupleide/NetFix). ByeDPI — MIT. Полные тексты лицензий включены в IPK.
 
   Исходники и сборка: https://github.com/indi3773-jpg/jarvis-vpn/tree/main/dpi-tv
   Обратная связь: https://t.me/Meg_Di
 screenshots:
   - url: https://raw.githubusercontent.com/indi3773-jpg/jarvis-vpn/main/docs/dpi-tv-home.png
     caption: Главный экран
+  - url: https://raw.githubusercontent.com/indi3773-jpg/jarvis-vpn/main/docs/dpi-tv-running.png
+    caption: Обход включён
   - url: https://raw.githubusercontent.com/indi3773-jpg/jarvis-vpn/main/docs/dpi-tv-strategies.png
     caption: Стратегии
   - url: https://raw.githubusercontent.com/indi3773-jpg/jarvis-vpn/main/docs/dpi-tv-settings.png

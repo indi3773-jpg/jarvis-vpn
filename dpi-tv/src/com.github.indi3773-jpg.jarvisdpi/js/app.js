@@ -1,7 +1,7 @@
 (function () {
   'use strict';
 
-  var bin = '/media/developer/apps/usr/palm/services/com.rupleide.netfix.lg.service/bin/';
+  var bin = '/media/developer/apps/usr/palm/services/com.github.indi3773-jpg.jarvisdpi.service/bin/';
   var hbcUri = 'luna://org.webosbrew.hbchannel.service/exec';
   var defaultStrategy = '-o1 -a1 -r-5+se';
   var donation = { bank: 'Т-Банк', card: '2200 7020 6125 5662' };
@@ -622,7 +622,7 @@
   function exportSettings() {
     var payload = {
       app: 'Jarvis DPI TV',
-      version: '1.1.2',
+      version: '1.2.0',
       exportedAt: new Date().toISOString(),
       settings: state.settings
     };

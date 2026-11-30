@@ -1,6 +1,6 @@
 {
-  "id": "com.rupleide.netfix.lg",
-  "version": "1.1.2",
+  "id": "com.github.indi3773-jpg.jarvisdpi",
+  "version": "1.2.0",
   "vendor": "Jarvis DPI TV",
   "type": "web",
   "main": "index.html",

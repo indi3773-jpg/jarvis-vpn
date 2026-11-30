@@ -12,7 +12,7 @@ VPN-клиенты и DPI-обход для LG webOS в одном репози�
 
 - Тяжёлая Jarvis VPN 3.0.12: [com.proxytune_3.0.12_all.ipk](releases/com.proxytune_3.0.12_all.ipk)
 - Облегчённая Jarvis VPN 3.0.69: [vless.m.vpn_3.0.69_all.ipk](releases/vless.m.vpn_3.0.69_all.ipk)
-- Jarvis DPI TV 1.1.2: [com.rupleide.netfix.lg_1.1.2_all.ipk](releases/com.rupleide.netfix.lg_1.1.2_all.ipk)
+- Jarvis DPI TV 1.2.0: [com.github.indi3773-jpg.jarvisdpi_1.2.0_all.ipk](releases/com.github.indi3773-jpg.jarvisdpi_1.2.0_all.ipk)
 - Контрольные суммы: [SHA256SUMS.txt](releases/SHA256SUMS.txt)
 
 ## Установка

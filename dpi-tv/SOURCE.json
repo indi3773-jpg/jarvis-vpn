@@ -1,16 +1,17 @@
 {
-  "port": "Jarvis DPI TV (LG webOS port)",
-  "port_version": "1.1.2",
-  "app_id": "com.rupleide.netfix.lg",
-  "service_id": "com.rupleide.netfix.lg.service",
-  "upstream": "https://github.com/rupleide/NetFixMobile",
-  "upstream_tag": "v1.0.7",
-  "upstream_commit": "ae6c5d7382ac2c4d41cd00ced0609cf68cb29f37",
-  "byedpi_commit": "ba532298de7b28cfe854aea83d061369d13ca290",
-  "transport": "DNS 127.0.0.2:53 -> SNI proxy 127.0.0.1:80/443 -> SOCKS5 ByeDPI 127.0.0.1:1080",
+  "remote": "https://github.com/rupleide/NetFixMobile",
+  "tag": "v1.0.7",
+  "commit": "ae6c5d7382ac2c4d41cd00ced0609cf68cb29f37",
+  "versionName": "1.0.7",
+  "versionCode": 10,
+  "extracted_path": "C:\\Users\\DIM\\Documents\\Qoder\\2026-11-30\\96a15835\\netfix-lg-1.0.7\\upstream\\NetFixMobile-1.0.7",
+  "submodules": {
+    "byedpi": "ba532298de7b28cfe854aea83d061369d13ca290",
+    "hev-socks5-tunnel": "c26333ae1d9a0e69f1ab567ef0a46094bdfadcf1"
+  },
   "notes": [
-    "App ID kept from the first LG port so updates install over previous builds.",
-    "Visible branding renamed to Jarvis DPI TV; upstream notices kept in transport/licenses.",
-    "Sources of this build do not include the full upstream Android tree; strategies were extracted at build time."
+    "The 1.0.7 tree references implementations that are not present in the tagged source snapshot.",
+    "Android prebuilt native libraries are present, but missing Kotlin implementations cannot be verified from the tag.",
+    "The LG port uses the separately proven DNS/SNI transport and does not require the incomplete Android service classes."
   ]
 }
