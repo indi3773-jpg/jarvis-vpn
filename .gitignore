@@ -1,8 +1,8 @@
 **/donation.local.json
 **/build/stage/
-**/build/stage_vless/
 **/build/tmp/
 **/artifacts/*.ipk
 **/__pycache__/
 *.pyc
 *.log
+**/vendor/*.ipk

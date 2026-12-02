@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="360" viewBox="0 0 1280 360" role="img" aria-label="Jarvis TV — VPN и DPI для LG webOS">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#070b16"/>
+      <stop offset="0.55" stop-color="#0c1426"/>
+      <stop offset="1" stop-color="#101d3a"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.18" cy="0.2" r="0.9">
+      <stop offset="0" stop-color="#2fe6ff" stop-opacity="0.24"/>
+      <stop offset="0.45" stop-color="#2fe6ff" stop-opacity="0.06"/>
+      <stop offset="1" stop-color="#2fe6ff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#31e6ff"/>
+      <stop offset="1" stop-color="#8b7bff"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.10"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.035"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="18" flood-color="#000000" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+
+  <rect width="1280" height="360" rx="28" fill="url(#bg)"/>
+  <rect width="1280" height="360" rx="28" fill="url(#glow)"/>
+  <rect x="1" y="1" width="1278" height="358" rx="27" fill="none" stroke="#ffffff" stroke-opacity="0.10"/>
+
+  <g opacity="0.20" stroke="#7ee8ff" stroke-width="1">
+    <path d="M0 300h1280"/>
+    <path d="M0 320h1280"/>
+    <path d="M980 0v360"/>
+    <path d="M1010 0v360"/>
+  </g>
+
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <text x="72" y="112" fill="#9fb2d8" font-size="22" letter-spacing="5">JARVIS TV</text>
+    <text x="72" y="196" fill="#ffffff" font-size="86" font-weight="700" letter-spacing="1">VPN + DPI</text>
+    <text x="74" y="238" fill="url(#accent)" font-size="30" font-weight="600">для LG webOS</text>
+    <text x="74" y="286" fill="#9fb2d8" font-size="19">Jarvis VPN · Jarvis DPI TV</text>
+
+    <g filter="url(#shadow)">
+      <rect x="816" y="62" width="380" height="236" rx="24" fill="url(#card)" stroke="#ffffff" stroke-opacity="0.12"/>
+      <rect x="846" y="94" width="12" height="56" rx="6" fill="url(#accent)"/>
+      <text x="878" y="122" fill="#ffffff" font-size="27" font-weight="700">JARVIS VPN</text>
+      <text x="878" y="151" fill="#9fb2d8" font-size="17">VPN + WG · Xray + AmneziaWG</text>
+
+      <rect x="846" y="190" width="12" height="56" rx="6" fill="#ffb84d"/>
+      <text x="878" y="218" fill="#ffffff" font-size="27" font-weight="700">JARVIS DPI TV</text>
+      <text x="878" y="247" fill="#9fb2d8" font-size="17">ByeDPI · 85 стратегий · YouTube</text>
+    </g>
+
+    <g transform="translate(74 318)">
+      <rect x="0" y="-22" width="236" height="30" rx="15" fill="#31e6ff" fill-opacity="0.12" stroke="#31e6ff" stroke-opacity="0.35"/>
+      <text x="16" y="-2" fill="#bdf6ff" font-size="14" letter-spacing="1">ROOT + HOMEBREW CHANNEL</text>
+    </g>
+  </g>
+</svg>

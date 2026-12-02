@@ -5,13 +5,18 @@ The .ipk is an ar(1) archive containing:
     debian-binary, control.tar.gz, data.tar.gz
 We keep debian-binary and control.tar.gz byte-for-byte, rebuild data.tar.gz
 from the patched source tree, and re-assemble the ar file.
+
+The upstream 2.4.0 IPK is not committed. It is downloaded from the official
+ProxyTune release on first build and verified against a pinned SHA-256.
 """
-import os, sys, io, tarfile, gzip, re, json
+import os, sys, io, tarfile, gzip, re, json, hashlib, urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PROJ = os.path.dirname(HERE)
 SRC_DIR = os.path.join(PROJ, "src")
-ORIG_IPK = os.path.join(SRC_DIR, "com.proxytune_2.4.0_all.ipk")
+ORIG_IPK = os.path.join(PROJ, "vendor", "com.proxytune_2.4.0_all.ipk")
+BASE_IPK_URL = "https://github.com/sobolevcode/ProxyTune/releases/download/v2.4.0/com.proxytune_2.4.0_all.ipk"
+BASE_IPK_SHA256 = "b64a71479cb6b70343701ec16093d7f4475a757a7c37c7de6a8b747f33ab5391"
 OUT_IPK = os.path.join(PROJ, "artifacts", "com.proxytune_3.0.12_all.ipk")
 DONATION_FILE = os.path.join(PROJ, "donation.local.json")
 SUPPORT_QR = os.path.join(SRC_DIR, "com.proxytune", "support-qr.png")
@@ -87,7 +92,51 @@ def donation_qr_png(card):
     return buf.getvalue()
 
 
+def sha256_file(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1024 * 1024), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def ensure_base_ipk():
+    if os.path.exists(ORIG_IPK):
+        actual = sha256_file(ORIG_IPK)
+        if actual != BASE_IPK_SHA256:
+            raise SystemExit(
+                "vendor base IPK checksum mismatch:\n  expected "
+                + BASE_IPK_SHA256
+                + "\n  actual   "
+                + actual
+            )
+        return
+    os.makedirs(os.path.dirname(ORIG_IPK), exist_ok=True)
+    part = ORIG_IPK + ".part"
+    print("downloading upstream ProxyTune 2.4.0 base IPK...")
+    try:
+        urllib.request.urlretrieve(BASE_IPK_URL, part)
+    except Exception as exc:
+        try:
+            os.remove(part)
+        except OSError:
+            pass
+        raise SystemExit("failed to download base IPK: " + str(exc))
+    actual = sha256_file(part)
+    if actual != BASE_IPK_SHA256:
+        os.remove(part)
+        raise SystemExit(
+            "downloaded base IPK checksum mismatch:\n  expected "
+            + BASE_IPK_SHA256
+            + "\n  actual   "
+            + actual
+        )
+    os.replace(part, ORIG_IPK)
+    print("base IPK verified:", actual)
+
+
 def main():
+    ensure_base_ipk()
     donation_card = load_donation_card()
     if os.path.exists(SUPPORT_QR):
         with open(SUPPORT_QR, "rb") as f:

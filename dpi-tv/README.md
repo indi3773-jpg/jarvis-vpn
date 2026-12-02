@@ -10,7 +10,10 @@ TV-first приложение обхода DPI для YouTube на LG webOS. Р�
 
 ## Статус
 
-Экспериментальная ветка, проверена на реальном телевизоре: установка под новым Package ID, запуск/остановка, DNS-цепочка, YouTube-трафик через ByeDPI, автозапуск и полный DNS rollback. Эталоном остаётся Jarvis DPI 1.0.5 (`com.jarvis.dpi`).
+Текущая публичная версия. Проверена на реальном телевизоре LG webOS 6.5.3:
+установка под новым Package ID, запуск/остановка, DNS-цепочка, YouTube-трафик
+через ByeDPI, автозапуск и полный DNS rollback. Для отката остаётся Jarvis DPI
+1.0.5 (`com.jarvis.dpi`).
 
 Подробный отчёт: [EXPERIMENTAL-VERSION.md](EXPERIMENTAL-VERSION.md). Манифест сборки: [artifacts/build-manifest.json](artifacts/build-manifest.json).
 
