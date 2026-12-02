@@ -6,7 +6,7 @@ TV-first приложение обхода DPI для YouTube на LG webOS. Р�
 - Package ID: `com.github.indi3773-jpg.jarvisdpi` (новый ID по требованию Homebrew-каталога; ставится рядом с прежней сборкой `com.rupleide.netfix.lg`).
 - Транспорт: DNS 127.0.0.2:53 → SNI-прокси 127.0.0.1:80/443 → SOCKS5 ByeDPI 127.0.0.1:1080.
 - Стратегии: 85 встроенных из NetFix Mobile 1.0.7 + локальный скан на телевизоре.
-- IPK: [com.github.indi3773-jpg.jarvisdpi_1.2.0_all.ipk](../releases/com.github.indi3773-jpg.jarvisdpi_1.2.0_all.ipk)
+- IPK: [com.github.indi3773-jpg.jarvisdpi_1.2.0_all.ipk](https://github.com/indi3773-jpg/jarvis-vpn/releases/download/dpi-v1.2.0/com.github.indi3773-jpg.jarvisdpi_1.2.0_all.ipk)
 
 ## Статус
 

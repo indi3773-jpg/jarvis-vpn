@@ -7,7 +7,7 @@
   "iconUri": "https://raw.githubusercontent.com/indi3773-jpg/jarvis-vpn/main/docs/dpi-tv-icon.png",
   "sourceUrl": "https://github.com/indi3773-jpg/jarvis-vpn",
   "rootRequired": true,
-  "ipkUrl": "https://raw.githubusercontent.com/indi3773-jpg/jarvis-vpn/main/releases/com.github.indi3773-jpg.jarvisdpi_1.2.0_all.ipk",
+  "ipkUrl": "https://github.com/indi3773-jpg/jarvis-vpn/releases/download/dpi-v1.2.0/com.github.indi3773-jpg.jarvisdpi_1.2.0_all.ipk",
   "ipkHash": {
     "sha256": "d9fbfbf99f4376a60272e2039332ef4a9caafc3dd14c6ae1b22ad82f51324f91"
   },
