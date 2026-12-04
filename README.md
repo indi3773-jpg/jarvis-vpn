@@ -47,7 +47,7 @@
 <li>Автозапуск после включения ТВ</li>
 </ul>
 
-<p align="center"><a href="https://github.com/indi3773-jpg/jarvis-vpn/releases/download/vpn-v3.0.12/com.proxytune_3.0.12_all.ipk"><b>Скачать Jarvis VPN 3.0.12</b></a></p>
+<p align="center"><b>Релиз 3.0.12 снят с публикации — готовится исправленная сборка</b></p>
 </td>
 <td width="50%" valign="top">
 <p align="center"><img src="docs/dpi-tv-icon.png" width="112" alt="Jarvis DPI TV"></p>
@@ -64,7 +64,7 @@
 <li>Донат с QR-кодом</li>
 </ul>
 
-<p align="center"><a href="https://github.com/indi3773-jpg/jarvis-vpn/releases/download/dpi-v1.2.0/com.github.indi3773-jpg.jarvisdpi_1.2.0_all.ipk"><b>Скачать Jarvis DPI TV 1.2.0</b></a></p>
+<p align="center"><b>Релиз 1.2.0 снят с публикации — готовится исправленная сборка</b></p>
 </td>
 </tr>
 </table>
@@ -73,12 +73,9 @@
 
 ## Скачать
 
-| Приложение | Версия | Размер | Файл |
-|---|---:|---:|---|
-| Jarvis VPN | 3.0.12 | 33,8 МБ | [com.proxytune_3.0.12_all.ipk](https://github.com/indi3773-jpg/jarvis-vpn/releases/download/vpn-v3.0.12/com.proxytune_3.0.12_all.ipk) |
-| Jarvis DPI TV | 1.2.0 | 375 КБ | [com.github.indi3773-jpg.jarvisdpi_1.2.0_all.ipk](https://github.com/indi3773-jpg/jarvis-vpn/releases/download/dpi-v1.2.0/com.github.indi3773-jpg.jarvisdpi_1.2.0_all.ipk) |
+Старые сборки **3.0.12** и **1.2.0** сняты с публикации как сломанные: после ручной установки не запускался сервис, из-за чего не появлялся QR-код телефонной панели, а DPI мог не устанавливаться через `appInstallService`.
 
-Контрольные суммы: [releases/SHA256SUMS.txt](releases/SHA256SUMS.txt)
+Исправленные сборки готовятся к публикации после проверки на телевизоре. Контрольные суммы будут добавлены к новым релизам.
 
 ---
 
@@ -182,7 +179,6 @@ python build_ipk.py
 
 - `heavy/` — исходники и сборка Jarvis VPN
 - `dpi-tv/` — исходники и сборка Jarvis DPI TV
-- `releases/` — актуальные IPK и контрольные суммы
 - `homebrew/` — файлы заявки для Homebrew Channel
 - `docs/` — иконки и скриншоты
 

@@ -1,2 +1,0 @@
-8bedc12527f7e9fcd4fad198f2afad0fd166ef217f0c893ef93bd357b7604976  com.proxytune_3.0.12_all.ipk
-d9fbfbf99f4376a60272e2039332ef4a9caafc3dd14c6ae1b22ad82f51324f91  com.github.indi3773-jpg.jarvisdpi_1.2.0_all.ipk
