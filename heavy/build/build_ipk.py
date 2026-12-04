@@ -14,32 +14,32 @@ import os, sys, io, tarfile, gzip, re, json, hashlib, urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__))
 PROJ = os.path.dirname(HERE)
 SRC_DIR = os.path.join(PROJ, "src")
-ORIG_IPK = os.path.join(PROJ, "vendor", "com.proxytune_2.4.0_all.ipk")
+ORIG_IPK = os.path.join(PROJ, "vendor", "base-2.4.0_all.ipk")
 BASE_IPK_URL = "https://github.com/sobolevcode/ProxyTune/releases/download/v2.4.0/com.proxytune_2.4.0_all.ipk"
 BASE_IPK_SHA256 = "b64a71479cb6b70343701ec16093d7f4475a757a7c37c7de6a8b747f33ab5391"
 VERSION = "3.0.14"
 APP_ID = "com.proxytune"
 SERVICE_ID = "com.proxytune.service"
-OUT_IPK = os.path.join(PROJ, "artifacts", "com.proxytune_" + VERSION + "_all.ipk")
+OUT_IPK = os.path.join(PROJ, "artifacts", "Jarvis-VPN_" + VERSION + "_all.ipk")
 DONATION_FILE = os.path.join(PROJ, "donation.local.json")
-SUPPORT_QR = os.path.join(SRC_DIR, "com.proxytune", "support-qr.png")
+SUPPORT_QR = os.path.join(SRC_DIR, "app", "support-qr.png")
 
-PATCHED_SERVICE = os.path.join(SRC_DIR, "com.proxytune.service", "proxy_service.js")
-PATCHED_PHONE = os.path.join(SRC_DIR, "com.proxytune.service", "phone.html")
-PATCHED_PHONE_CSS = os.path.join(SRC_DIR, "com.proxytune.service", "css", "phone.css")
-PATCHED_PHONE_DONATION = os.path.join(SRC_DIR, "com.proxytune.service", "donation.js")
-PATCHED_PHONE_FEEDBACK = os.path.join(SRC_DIR, "com.proxytune.service", "feedback.js")
-PATCHED_PHONE_QR = os.path.join(SRC_DIR, "com.proxytune.service", "qrcode.min.js")
-PATCHED_HTML = os.path.join(SRC_DIR, "com.proxytune", "index.html")
-PATCHED_APP_JS = os.path.join(SRC_DIR, "com.proxytune", "js", "app.js")
-PATCHED_CSS = os.path.join(SRC_DIR, "com.proxytune", "css", "index.css")
-PATCHED_DONATION = os.path.join(SRC_DIR, "com.proxytune", "js", "donation.js")
-PATCHED_FEEDBACK = os.path.join(SRC_DIR, "com.proxytune", "js", "feedback.js")
-PATCHED_UNIFIED = os.path.join(SRC_DIR, "com.proxytune", "js", "unified.js")
-PATCHED_LOGO = os.path.join(SRC_DIR, "com.proxytune", "logo.svg")
-PATCHED_ICON = os.path.join(SRC_DIR, "com.proxytune", "icon-v6.png")
-PATCHED_APPINFO = os.path.join(SRC_DIR, "com.proxytune", "appinfo.json")
-PATCHED_PACKAGE = os.path.join(SRC_DIR, "com.proxytune.service", "package.json")
+PATCHED_SERVICE = os.path.join(SRC_DIR, "service", "proxy_service.js")
+PATCHED_PHONE = os.path.join(SRC_DIR, "service", "phone.html")
+PATCHED_PHONE_CSS = os.path.join(SRC_DIR, "service", "css", "phone.css")
+PATCHED_PHONE_DONATION = os.path.join(SRC_DIR, "service", "donation.js")
+PATCHED_PHONE_FEEDBACK = os.path.join(SRC_DIR, "service", "feedback.js")
+PATCHED_PHONE_QR = os.path.join(SRC_DIR, "service", "qrcode.min.js")
+PATCHED_HTML = os.path.join(SRC_DIR, "app", "index.html")
+PATCHED_APP_JS = os.path.join(SRC_DIR, "app", "js", "app.js")
+PATCHED_CSS = os.path.join(SRC_DIR, "app", "css", "index.css")
+PATCHED_DONATION = os.path.join(SRC_DIR, "app", "js", "donation.js")
+PATCHED_FEEDBACK = os.path.join(SRC_DIR, "app", "js", "feedback.js")
+PATCHED_UNIFIED = os.path.join(SRC_DIR, "app", "js", "unified.js")
+PATCHED_LOGO = os.path.join(SRC_DIR, "app", "logo.svg")
+PATCHED_ICON = os.path.join(SRC_DIR, "app", "icon-v6.png")
+PATCHED_APPINFO = os.path.join(SRC_DIR, "app", "appinfo.json")
+PATCHED_PACKAGE = os.path.join(SRC_DIR, "service", "package.json")
 
 def parse_ar(data):
     assert data[:8] == b'!<arch>\n', data[:8]
