@@ -47,7 +47,7 @@
 <li>Автозапуск после включения ТВ</li>
 </ul>
 
-<p align="center"><b>Версия 3.0.13 · проверена на телевизоре</b></p>
+<p align="center"><b>Версия 3.0.14 · проверена на телевизоре</b></p>
 </td>
 <td width="50%" valign="top">
 <p align="center"><img src="docs/dpi-tv-icon.png" width="112" alt="Jarvis DPI TV"></p>
@@ -75,15 +75,16 @@
 
 | Приложение | Версия | IPK | SHA-256 |
 |---|---|---|---|
-| **Jarvis VPN** | 3.0.13 | [com.proxytune_3.0.13_all.ipk](https://github.com/indi3773-jpg/jarvis-vpn/releases/download/vpn-v3.0.13/com.proxytune_3.0.13_all.ipk) | `2c066e6cc2706fa83557518e0884a7ae80c98f1fe43876078285027203282252` |
+| **Jarvis VPN** | 3.0.14 | [Jarvis-VPN_3.0.14_all.ipk](https://github.com/indi3773-jpg/jarvis-vpn/releases/download/vpn-v3.0.14/Jarvis-VPN_3.0.14_all.ipk) | `76b7d74079269df37c08dc31d9f07c90cb2db75367542dcd63cf4047fd365b63` |
 | **Jarvis DPI TV** | 1.2.1 | [com.github.indi3773-jpg.jarvisdpi_1.2.1_all.ipk](https://github.com/indi3773-jpg/jarvis-vpn/releases/download/dpi-v1.2.1/com.github.indi3773-jpg.jarvisdpi_1.2.1_all.ipk) | `4f51c2c97256a8e95e990ac789ba5b347b82a15feb09cdb37ca05a0e912e609e` |
 
 Старые сборки **3.0.12** и **1.2.0** сняты с публикации как сломанные: после установки не запускался сервис, из-за чего у VPN не появлялся QR-код телефонной панели, а DPI мог не устанавливаться через `appInstallService`.
 
 Новые сборки проверены 4 декабря 2026 на телевизоре LG webOS 6.5.3:
-VPN 3.0.13 сохраняет ссылку, показывает QR, открывает телефонную панель и чисто
+VPN 3.0.14 сохраняет ссылку, показывает QR, открывает телефонную панель и чисто
 запускает/останавливает Xray; DPI 1.2.1 устанавливается, запускает ByeDPI и
-после остановки полностью возвращает системный DNS.
+после остановки полностью возвращает системный DNS. В интерфейсе VPN и на
+телефонной панели остался только бренд Jarvis VPN.
 
 ---
 
@@ -153,7 +154,7 @@ VPN 3.0.13 сохраняет ссылку, показывает QR, откры�
 
 | Компонент | Лицензия |
 |---|---|
-| Jarvis VPN | GPL-3.0, на основе ProxyTune |
+| Jarvis VPN | GPL-3.0, производная сборка |
 | Jarvis DPI TV | GPL-3.0, порт идей и стратегий NetFix Mobile |
 | ByeDPI (ciadpi) | MIT |
 | Xray и AmneziaWG | Лицензии соответствующих проектов |
@@ -172,7 +173,7 @@ cd heavy
 python build/build_ipk.py
 ```
 
-Сборка сама скачивает официальный базовый IPK ProxyTune 2.4.0 и проверяет его SHA-256. Готовый файл появится в `heavy/artifacts/`.
+Сборка сама скачивает официальный базовый IPK и проверяет его SHA-256. Готовый файл появится в `heavy/artifacts/`.
 
 ### Jarvis DPI TV
 

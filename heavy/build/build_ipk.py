@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rebuild a ProxyTune .ipk with the split-tunnel patch applied.
+"""Rebuild the upstream .ipk with the split-tunnel patch applied.
 
 The .ipk is an ar(1) archive containing:
     debian-binary, control.tar.gz, data.tar.gz
@@ -7,7 +7,7 @@ We keep debian-binary and control.tar.gz byte-for-byte, rebuild data.tar.gz
 from the patched source tree, and re-assemble the ar file.
 
 The upstream 2.4.0 IPK is not committed. It is downloaded from the official
-ProxyTune release on first build and verified against a pinned SHA-256.
+upstream release on first build and verified against a pinned SHA-256.
 """
 import os, sys, io, tarfile, gzip, re, json, hashlib, urllib.request
 
@@ -17,7 +17,7 @@ SRC_DIR = os.path.join(PROJ, "src")
 ORIG_IPK = os.path.join(PROJ, "vendor", "com.proxytune_2.4.0_all.ipk")
 BASE_IPK_URL = "https://github.com/sobolevcode/ProxyTune/releases/download/v2.4.0/com.proxytune_2.4.0_all.ipk"
 BASE_IPK_SHA256 = "b64a71479cb6b70343701ec16093d7f4475a757a7c37c7de6a8b747f33ab5391"
-VERSION = "3.0.13"
+VERSION = "3.0.14"
 APP_ID = "com.proxytune"
 SERVICE_ID = "com.proxytune.service"
 OUT_IPK = os.path.join(PROJ, "artifacts", "com.proxytune_" + VERSION + "_all.ipk")
@@ -116,7 +116,7 @@ def ensure_base_ipk():
         return
     os.makedirs(os.path.dirname(ORIG_IPK), exist_ok=True)
     part = ORIG_IPK + ".part"
-    print("downloading upstream ProxyTune 2.4.0 base IPK...")
+    print("downloading official base IPK...")
     try:
         urllib.request.urlretrieve(BASE_IPK_URL, part)
     except Exception as exc:

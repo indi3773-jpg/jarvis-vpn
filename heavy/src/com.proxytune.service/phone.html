@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="css/phone.css">
 </head>
-<body data-app-name="Jarvis VPN" data-app-version="3.0.13">
+<body data-app-name="Jarvis VPN" data-app-version="3.0.14">
 
 <div class="phone">
     <div class="header" style="display: flex; flex-direction: column; align-items: stretch; gap: 12px; padding-bottom: 5px;">
@@ -137,10 +137,10 @@
             <div style="font-size: 9px; color: #3dd9b8; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; margin-top: 4px;">AWG support</div>
         </div>
         <div class="author" style="display: flex; flex-direction: column; align-items: center; gap: 8px; margin-top: 12px;">
-            <a href="https://t.me/sobolevcode" target="_blank" rel="noopener" style="color: #3dd9b8; text-decoration: none; font-weight: 500;">
-                Telegram: @sobolevcode
+            <a href="https://t.me/Meg_Di" target="_blank" rel="noopener" style="color: #3dd9b8; text-decoration: none; font-weight: 500;">
+                Telegram: @Meg_Di
             </a>
-            <a href="https://github.com/sobolevcode/ProxyTune" target="_blank" rel="noopener" style="color: inherit; text-decoration: none; font-weight: 500; font-size: 12px; display: inline-flex; align-items: center; gap: 5px;">
+            <a href="https://github.com/indi3773-jpg/jarvis-vpn" target="_blank" rel="noopener" style="color: inherit; text-decoration: none; font-weight: 500; font-size: 12px; display: inline-flex; align-items: center; gap: 5px;">
                 <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
                     <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
                 </svg>
@@ -211,7 +211,6 @@
             <div style="background: rgba(255,255,255,0.05); padding: 12px; border-radius: 8px;">
                 <b style="color: #3dd9b8; font-size: 14px;" data-i18n="variant3">Вариант 3 (Самый надежный):</b>
                 <p style="font-size: 13px; color: #94a3b8; margin: 5px 0 10px 0;" data-i18n="v3_desc">Если у вас есть подписка от Happ, которая не работает в Jarvis VPN, используйте <b>Happwner</b> (на Android), чтобы превратить её в обычные VLESS-ссылки.</p>
-                <a href="https://t.me/sobolevcodechat/330/381" target="_blank" style="display: block; background: #f59e0b; color: #121926; text-align: center; padding: 10px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 13px;" data-i18n="more_in_tg">Подробности в Telegram</a>
             </div>
         </div>
     </div>
@@ -360,7 +359,7 @@ const i18nDict = {
     }
 };
 
-let currentLang = localStorage.getItem('proxytune_lang') || (navigator.language.startsWith('ru') ? 'ru' : 'en');
+let currentLang = localStorage.getItem('jarvis_vpn_lang') || (navigator.language.startsWith('ru') ? 'ru' : 'en');
 const t = (key) => i18nDict[currentLang][key] || key;
 
 function applyLanguage() {
@@ -377,13 +376,13 @@ function applyLanguage() {
 
 document.getElementById('langToggle').addEventListener('click', () => {
     currentLang = currentLang === 'ru' ? 'en' : 'ru';
-    localStorage.setItem('proxytune_lang', currentLang);
+    localStorage.setItem('jarvis_vpn_lang', currentLang);
     applyLanguage();
     fetchStatus(true); 
 });
 
 // ==================== ТЕМНАЯ / СВЕТЛАЯ ТЕМА ====================
-let currentTheme = localStorage.getItem('proxytune_theme') || 'dark';
+let currentTheme = localStorage.getItem('jarvis_vpn_theme') || 'dark';
 
 function applyTheme() {
     const themeBtn = document.getElementById('themeToggle');
@@ -398,7 +397,7 @@ function applyTheme() {
 
 document.getElementById('themeToggle').addEventListener('click', () => {
     currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
-    localStorage.setItem('proxytune_theme', currentTheme);
+    localStorage.setItem('jarvis_vpn_theme', currentTheme);
     applyTheme();
 });
 
@@ -753,7 +752,7 @@ document.getElementById('sendBtn').onclick = () => {
 };
 
 function showServersModal(links, autoOpen = true, selectedLink = null) {
-    localStorage.setItem('proxytune_sub_links', JSON.stringify(links));
+    localStorage.setItem('jarvis_vpn_sub_links', JSON.stringify(links));
     document.getElementById('subServerCount').innerText = links.length;
 
     const refreshBtn = document.getElementById('refreshSubBtn');
@@ -839,7 +838,7 @@ document.getElementById('refreshSubBtn').onclick = () => {
     .then(data => {
         icon.classList.remove('spin-anim'); btn.classList.remove('disabled');
         if (data.success && data.links && data.links.length > 0) {
-            const oldLinksStr = localStorage.getItem('proxytune_sub_links') || '[]';
+            const oldLinksStr = localStorage.getItem('jarvis_vpn_sub_links') || '[]';
             const newLinksStr = JSON.stringify(data.links);
             if (oldLinksStr === newLinksStr) { showToast(t('sub_actual')); }
             else { showServersModal(data.links, true, data.autoSelected || null); showToast(t('sub_updated')); }
@@ -879,7 +878,7 @@ function copyDiagnostics() {
 }
 
 try {
-    const savedLinks = localStorage.getItem('proxytune_sub_links');
+    const savedLinks = localStorage.getItem('jarvis_vpn_sub_links');
     if (savedLinks) {
         const parsedLinks = JSON.parse(savedLinks);
         if (Array.isArray(parsedLinks) && parsedLinks.length > 0) showServersModal(parsedLinks, false);

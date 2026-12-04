@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="css/index.css">
 </head>
 
-<body data-app-name="Jarvis VPN" data-app-version="3.0.13">
+<body data-app-name="Jarvis VPN" data-app-version="3.0.14">
 
 <div id="app">
 
@@ -15,7 +15,7 @@
         <div class="logo">
             <img class="logo-mark" src="logo.svg" alt="">
             <div class="logo-copy"><div>Jarvis <span>VPN</span></div><small>XRAY + AMNEZIA WG</small></div>
-            <span class="version">v3.0.13</span>
+            <span class="version">v3.0.14</span>
         </div>
 
         <div class="header-actions">
@@ -469,7 +469,7 @@ document.addEventListener('keydown', function(event) {
 
 function closeTvWelcomeModal() {
     if (welcomeTimer) clearInterval(welcomeTimer);
-    localStorage.setItem('proxytune_xray_welcome_seen', 'true');
+    localStorage.setItem('jarvis_vpn_welcome_seen', 'true');
     const modal = document.getElementById('tvWelcomeModal');
     if (modal) modal.style.display = 'none';
     const btnToggle = document.getElementById('btnToggle');
@@ -477,7 +477,7 @@ function closeTvWelcomeModal() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-    if (!localStorage.getItem('proxytune_xray_welcome_seen')) {
+    if (!localStorage.getItem('jarvis_vpn_welcome_seen')) {
         const modal = document.getElementById('tvWelcomeModal');
         modal.style.display = 'flex';
         const welcomeBtn = document.getElementById('welcomeBtn');

@@ -1,11 +1,12 @@
 {
-  "package": "com.proxytune_3.0.13_all.ipk",
-  "size": 33756918,
-  "sha256": "2c066e6cc2706fa83557518e0884a7ae80c98f1fe43876078285027203282252",
+  "package": "com.proxytune_3.0.14_all.ipk",
+  "size": 33756826,
+  "sha256": "76b7d74079269df37c08dc31d9f07c90cb2db75367542dcd63cf4047fd365b63",
   "base_sha256": "b64a71479cb6b70343701ec16093d7f4475a757a7c37c7de6a8b747f33ab5391",
   "app_id": "com.proxytune",
   "service_id": "com.proxytune.service",
-  "version": "3.0.13",
+  "version": "3.0.14",
+  "release_asset": "Jarvis-VPN_3.0.14_all.ipk",
   "status": "VERIFIED_ON_TV",
   "verifiedOn": "2026-12-04",
   "verifiedTv": "LG webOS 6.5.3"

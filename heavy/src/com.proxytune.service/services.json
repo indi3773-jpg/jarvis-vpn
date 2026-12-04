@@ -1,10 +1,10 @@
 {
   "id": "com.proxytune.service",
-  "description": "ProxyTune Xray Core Service",
+  "description": "Jarvis VPN Xray Core Service",
   "services": [
     {
       "name": "com.proxytune.service",
-      "description": "ProxyTune Xray Service",
+      "description": "Jarvis VPN Xray Service",
       "keepAlive": true
     }
   ]
