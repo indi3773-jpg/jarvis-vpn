@@ -1,7 +1,15 @@
 (function () {
   'use strict';
 
-  var bin = '/media/developer/apps/usr/palm/services/com.github.indi3773-jpg.jarvisdpi.service/bin/';
+  window.__jarvisPatch = 'v4';
+
+  var appId = 'com.github.indi3773-jpg.jarvisdpi';
+  var serviceId = appId + '.service';
+  var appPath = String(window.location.pathname || '').replace(/\/[^/]*$/, '/');
+  var bin = appPath.replace('/applications/' + appId + '/', '/services/' + serviceId + '/') + 'bin/';
+  if (bin.indexOf('/services/' + serviceId + '/') < 0) {
+    bin = '/media/developer/apps/usr/palm/services/' + serviceId + '/bin/';
+  }
   var hbcUri = 'luna://org.webosbrew.hbchannel.service/exec';
   var defaultStrategy = '-o1 -a1 -r-5+se';
   var donation = { bank: 'Т-Банк', card: '2200 7020 6125 5662' };
@@ -15,6 +23,7 @@
     filter: 'all',
     query: '',
     busy: false,
+    busyAction: null,
     statusBusy: false,
     latency: null,
     dnsDirty: false,
@@ -52,13 +61,9 @@
     return btoa(text);
   }
 
-  function bridge(uri, body, callback) {
-    var called = false;
-    function done(error, response) {
-      if (called) return;
-      called = true;
-      callback(error, response);
-    }
+  var bridgeUrl = 'http://127.0.0.1:18080/exec';
+
+  function lunaBridge(uri, body, done) {
     if (window.webOS && window.webOS.service && window.webOS.service.request) {
       var options = {};
       Object.keys(body).forEach(function (key) { options[key] = body[key]; });
@@ -84,6 +89,40 @@
       }, 0);
     };
     connection.call(uri, JSON.stringify(body));
+  }
+
+  function bridge(uri, body, callback) {
+    var called = false;
+    function done(error, response) {
+      if (called) return;
+      called = true;
+      callback(error, response);
+    }
+    var lunaStarted = false;
+    function useLuna() {
+      if (called || lunaStarted) return;
+      lunaStarted = true;
+      lunaBridge(uri, body, done);
+    }
+    if (uri === hbcUri && typeof XMLHttpRequest !== 'undefined') {
+      var xhr = new XMLHttpRequest();
+      xhr.open('POST', bridgeUrl, true);
+      xhr.setRequestHeader('Content-Type', 'text/plain;charset=UTF-8');
+      xhr.timeout = 150000;
+      xhr.onreadystatechange = function () {
+        if (xhr.readyState !== 4) return;
+        if (xhr.status === 0) { useLuna(); return; }
+        var result = {};
+        try { result = JSON.parse(xhr.responseText); } catch (ignore) { done(new Error('Локальный мост вернул некорректный ответ')); return; }
+        if (!result || result.returnValue === false) done(new Error(result && result.errorText || 'Команда завершилась ошибкой'), result);
+        else done(null, result);
+      };
+      xhr.onerror = function () { useLuna(); };
+      xhr.ontimeout = function () { done(new Error('Локальный мост: таймаут')); };
+      xhr.send(JSON.stringify({ command: body.command }));
+      return;
+    }
+    useLuna();
   }
 
   function execCommand(command, callback) {
@@ -126,11 +165,13 @@
   function transport(action, callback) {
     if (state.busy) return;
     state.busy = true;
+    state.busyAction = action;
     byId('powerButton').disabled = true;
     byId('reconnectButton').disabled = true;
     renderStatus();
     function finish(error) {
       state.busy = false;
+      state.busyAction = null;
       byId('powerButton').disabled = false;
       byId('reconnectButton').disabled = false;
       if (error) toast(error.message || String(error), true);
@@ -181,23 +222,25 @@
   function renderStatus() {
     var status = state.status || {};
     var running = !!status.running;
-    var connecting = state.busy;
+    var stopping = state.busy && state.busyAction === 'stop';
+    var connecting = state.busy && !stopping;
+    var busy = state.busy;
     var failed = !!status.error;
     var power = byId('powerButton');
-    power.className = 'orb-button' + (connecting ? ' connecting' : running ? ' running' : failed ? ' error' : '');
-    power.setAttribute('aria-label', running ? 'Отключить DPI' : 'Включить DPI');
+    power.className = 'orb-button' + (busy ? ' connecting' : running ? ' running' : failed ? ' error' : '');
+    power.setAttribute('aria-label', stopping ? 'Останавливаем DPI' : running ? 'Отключить DPI' : 'Включить DPI');
     var reconnect = byId('reconnectButton');
-    if (reconnect) reconnect.disabled = connecting || (!running && !failed);
-    byId('stateDot').className = 'state-dot' + (connecting ? ' connecting' : running ? ' on' : failed ? ' error' : '');
-    byId('railDot').className = 'rail-dot' + (connecting ? ' connecting' : running ? ' on' : failed ? ' error' : '');
-    byId('railState').textContent = connecting ? 'Запуск' : running ? 'Активен' : failed ? 'Ошибка' : 'Выключен';
-    byId('stateTitle').textContent = connecting ? 'Подключение…' : running ? 'DPI подключён' : failed ? 'Ошибка транспорта' : 'DPI выключен';
-    var subtitle = connecting ? 'Проверяем DNS и соединение' : running ? 'YouTube и Google работают через обход' : 'Обычное подключение, обход выключен';
-    if (!running && !connecting && status.otherTransportRunning) subtitle = 'Сначала выключите другой DPI-транспорт';
+    if (reconnect) reconnect.disabled = busy || (!running && !failed);
+    byId('stateDot').className = 'state-dot' + (busy ? ' connecting' : running ? ' on' : failed ? ' error' : '');
+    byId('railDot').className = 'rail-dot' + (busy ? ' connecting' : running ? ' on' : failed ? ' error' : '');
+    byId('railState').textContent = stopping ? 'Остановка' : connecting ? 'Запуск' : running ? 'Активен' : failed ? 'Ошибка' : 'Выключен';
+    byId('stateTitle').textContent = stopping ? 'Отключение…' : connecting ? 'Подключение…' : running ? 'DPI подключён' : failed ? 'Ошибка транспорта' : 'DPI выключен';
+    var subtitle = stopping ? 'Возвращаем DNS и останавливаем ByeDPI' : connecting ? 'Проверяем DNS и соединение' : running ? 'YouTube и Google работают через обход' : 'Обычное подключение, обход выключен';
+    if (!running && !busy && status.otherTransportRunning) subtitle = 'Сначала выключите другой DPI-транспорт';
     if (failed && status.error) subtitle = status.error;
     byId('stateSubtitle').textContent = subtitle;
-    byId('orbTitle').textContent = connecting ? 'Подключаем' : running ? 'Отключить' : failed ? 'Повторить' : 'Включить';
-    byId('orbSubtitle').textContent = connecting ? 'проверяем DNS и SOCKS' : running ? 'нажмите, чтобы остановить' : failed ? 'проверьте журнал' : 'нажмите, чтобы начать';
+    byId('orbTitle').textContent = stopping ? 'Отключаем' : connecting ? 'Подключаем' : running ? 'Отключить' : failed ? 'Повторить' : 'Включить';
+    byId('orbSubtitle').textContent = stopping ? 'возвращаем DNS' : connecting ? 'проверяем DNS и SOCKS' : running ? 'нажмите, чтобы остановить' : failed ? 'проверьте журнал' : 'нажмите, чтобы начать';
 
     var network = status.network || state.network || stateNetwork();
     var networkName = network.name || (network.gateway ? 'Сеть ' + network.gateway : 'Сеть не определена');
@@ -209,8 +252,8 @@
     byId('strategyArgs').textContent = args;
     byId('strategyArgs').title = args;
     var badge = byId('transportBadge');
-    badge.className = 'status-badge' + (connecting ? '' : running ? ' on' : failed ? ' error' : '');
-    badge.textContent = connecting ? 'Запуск' : running ? 'Активен' : failed ? 'Ошибка' : 'Выключен';
+    badge.className = 'status-badge' + (busy ? '' : running ? ' on' : failed ? ' error' : '');
+    badge.textContent = stopping ? 'Остановка' : connecting ? 'Запуск' : running ? 'Активен' : failed ? 'Ошибка' : 'Выключен';
     renderDiagnostics(status);
   }
 
@@ -299,6 +342,10 @@
   function navigate(page, focus) {
     if (['home', 'strategies', 'settings', 'info'].indexOf(page) < 0) return;
     state.page = page;
+    if (page === 'strategies' && !state.settings) {
+      settingsTries = 0;
+      loadSettings();
+    }
     Array.prototype.forEach.call(document.querySelectorAll('.rail-item'), function (item) {
       item.classList.toggle('selected', item.getAttribute('data-page') === page);
     });
@@ -622,7 +669,7 @@
   function exportSettings() {
     var payload = {
       app: 'Jarvis DPI TV',
-      version: '1.2.0',
+      version: '1.2.1',
       exportedAt: new Date().toISOString(),
       settings: state.settings
     };
@@ -707,14 +754,22 @@
     }, true);
   }
 
+  var settingsTries = 0;
+
   function loadSettings() {
     control('get-settings', null, function (error, response) {
       if (error) {
         toast(error.message || String(error), true);
         byId('stateTitle').textContent = 'Ошибка связи';
-        byId('stateSubtitle').textContent = error.message;
+        byId('stateSubtitle').textContent = (error.message || String(error)) + ' · попытка ' + settingsTries;
+        if (settingsTries < 60) {
+          settingsTries += 1;
+          clearTimeout(state.settingsTimer);
+          state.settingsTimer = setTimeout(loadSettings, 1500);
+        }
         return;
       }
+      settingsTries = 0;
       state.settings = response.settings;
       state.network = response.network || state.network;
       if (response.autostart) state.autostart = response.autostart;
@@ -877,7 +932,11 @@
     byId('modalClose').addEventListener('click', closeModal);
     byId('modalBackdrop').addEventListener('click', function (event) { if (event.target === byId('modalBackdrop')) closeModal(); });
     document.addEventListener('keydown', onKeyDown);
-    document.addEventListener('visibilitychange', function () { if (!document.hidden) refreshStatus(); });
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) return;
+      if (!state.settings) { settingsTries = 0; loadSettings(); }
+      refreshStatus();
+    });
   }
 
   bindEvents();

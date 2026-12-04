@@ -1,26 +1,13 @@
 {
-  "package": "C:\\Users\\DIM\\Documents\\Qoder\\2026-11-30\\96a15835\\netfix-lg-1.0.7\\artifacts\\com.github.indi3773-jpg.jarvisdpi_1.2.0_all.ipk",
-  "size": 374706,
-  "sha256": "d9fbfbf99f4376a60272e2039332ef4a9caafc3dd14c6ae1b22ad82f51324f91",
+  "package": "artifacts/com.github.indi3773-jpg.jarvisdpi_1.2.1_all.ipk",
+  "size": 377524,
+  "sha256": "4f51c2c97256a8e95e990ac789ba5b347b82a15feb09cdb37ca05a0e912e609e",
   "app_id": "com.github.indi3773-jpg.jarvisdpi",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "binary_sha256": "7d3718901a145d03936df0aaa0c9e4d1dd657fefaf0a0b410fda7e017affaf06",
-  "icon_sha256": "866bc5e258757268cc915d6a954566a2146ac3b96d4344916579fa08a751b5e0",
-  "license_sha256": "230184f60bae2feaf244f10a8bac053c8ff33a183bcc365b4d8b876d2b7f4809",
   "netfix_commit": "ae6c5d7382ac2c4d41cd00ced0609cf68cb29f37",
   "byedpi_commit": "ba532298de7b28cfe854aea83d061369d13ca290",
   "status": "VERIFIED_ON_TV",
-  "verification": {
-    "tv": "LG webOS 6.5.3, armv7l",
-    "date": "2026-12-01",
-    "install": "appInstallService statusValue:30 (update); appinfo 1.2.0; registered in listApps",
-    "readback": "icon/LICENSE/NetFix-GPL-3.0/ciadpi sha256 on TV match the build",
-    "ui": "Jarvis DPI TV 1.2.0, all 4 screens, 0 JS errors",
-    "start": "running:true, dnsMounted:true, youtubeDnsMounted:true; listeners 127.0.0.1:80/443/1080 and 127.0.0.2:53",
-    "dns": "nslookup youtube.com 127.0.0.2 -> 127.0.0.1",
-    "youtube": "rr14---sn-gvnuxaxjvh-bvwz.googlevideo.com:443 routed; ByeDPI split pos=0-1 DESYNC_OOB",
-    "stop": "both resolv.conf restored, pids removed, ports closed",
-    "autostart": "enable creates /var/lib/webosbrew/init.d/99-jarvisdpi-tv with marker; disable removes it",
-    "note": "UI/transport checks were run on the same code; the final build adds only GPL-3.0 text files, reinstall and hash readback repeated"
-  }
+  "verifiedOn": "2026-12-04",
+  "verifiedTv": "LG webOS 6.5.3"
 }

@@ -18,9 +18,10 @@ BUILD = ROOT / "build"
 ARTIFACTS = ROOT / "artifacts"
 APP_ID = "com.github.indi3773-jpg.jarvisdpi"
 SERVICE_ID = "com.github.indi3773-jpg.jarvisdpi.service"
-VERSION = "1.2.0"
+VERSION = "1.2.1"
 UPSTREAM = ROOT / "upstream/NetFixMobile-1.0.7"
 STRATEGY_SOURCE = UPSTREAM / "app/src/main/java/com/rupleide/netfix/core/dpibypass/StrategyTester.kt"
+BRIDGE_SOURCE = ROOT / "bridge/bridge.js"
 
 
 def make_icon(target: Path) -> None:
@@ -90,6 +91,16 @@ def normalize_tar(info: tarfile.TarInfo) -> tarfile.TarInfo:
     return info
 
 
+def normalize_text_files(root: Path) -> None:
+    suffixes = {".js", ".json", ".html", ".css", ".sh", ".txt", ".md", ".svg"}
+    for path in root.rglob("*"):
+        if path.is_file() and path.suffix.lower() in suffixes:
+            data = path.read_bytes()
+            fixed = data.replace(b"\r\n", b"\n").replace(b"\r", b"\n")
+            if fixed != data:
+                path.write_bytes(fixed)
+
+
 def make_tar_gz(source: Path, target: Path) -> None:
     with target.open("wb") as raw:
         with gzip.GzipFile(filename="", mode="wb", fileobj=raw, mtime=0) as compressed:
@@ -144,7 +155,9 @@ def validate_ipk(package: Path) -> None:
                     f"usr/palm/applications/{APP_ID}/strategies.json",
                     f"usr/palm/applications/{APP_ID}/js/strategies.js",
                     f"usr/palm/applications/{APP_ID}/images/donation-qr.png",
+                    f"usr/palm/packages/{APP_ID}/packageinfo.json",
                     f"usr/palm/services/{SERVICE_ID}/bin/ciadpi-armv7l",
+                    f"usr/palm/services/{SERVICE_ID}/bin/bridge.js",
                     f"usr/palm/services/{SERVICE_ID}/bin/node-proxy.js",
                     f"usr/palm/services/{SERVICE_ID}/bin/control.js",
                     f"usr/palm/services/{SERVICE_ID}/bin/start.sh",
@@ -217,10 +230,18 @@ def main() -> None:
     service_target = stage / "usr/palm/services" / SERVICE_ID
     shutil.copytree(SRC / APP_ID, app_target)
     shutil.copytree(SRC / SERVICE_ID, service_target)
+    shutil.copy2(BRIDGE_SOURCE, service_target / "bin/bridge.js")
+    package_target = stage / "usr/palm/packages" / APP_ID
+    package_target.mkdir(parents=True)
+    (package_target / "packageinfo.json").write_text(
+        json.dumps({"id": APP_ID, "version": VERSION, "app": APP_ID}, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+        newline="\n",
+    )
     make_icon(app_target / "icon.png")
     strategies = build_strategies()
-    (app_target / "strategies.json").write_text(json.dumps(strategies, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    (app_target / "js/strategies.js").write_text("window.JARVIS_STRATEGIES = " + json.dumps(strategies["strategies"], ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
+    (app_target / "strategies.json").write_text(json.dumps(strategies, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
+    (app_target / "js/strategies.js").write_text("window.JARVIS_STRATEGIES = " + json.dumps(strategies["strategies"], ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8", newline="\n")
 
     licenses = service_target / "licenses"
     licenses.mkdir()
@@ -233,24 +254,49 @@ def main() -> None:
     for script in (service_target / "bin/start.sh", service_target / "bin/stop.sh", service_target / "bin/ciadpi-armv7l"):
         script.chmod(0o755)
 
+    installed_size = sum(item.stat().st_size for item in stage.rglob("*") if item.is_file())
     control_dir.mkdir()
     (control_dir / "control").write_text(
         f"Package: {APP_ID}\n"
         f"Version: {VERSION}\n"
-        "Architecture: all\n"
-        "Maintainer: Jarvis DPI TV\n"
         "Section: misc\n"
         "Priority: optional\n"
-        "Description: Local YouTube DPI bypass for LG webOS\n",
+        "Architecture: all\n"
+        f"Installed-Size: {installed_size}\n"
+        "Maintainer: Jarvis DPI TV\n"
+        "Description: Local YouTube DPI bypass for LG webOS\n"
+        "webOS-Package-Format-Version: 2\n"
+        "webOS-Packager-Version: 3.0.5\n",
         encoding="utf-8",
+        newline="\n",
+    )
+    service_roots = (
+        f"/media/developer/apps/usr/palm/services/{SERVICE_ID} "
+        f"/media/cryptofs/apps/usr/palm/services/{SERVICE_ID} "
+        f"/usr/palm/services/{SERVICE_ID}"
+    )
+    init_body = (
+        "#!/bin/sh\n"
+        "SVC_DIR=\"\"\n"
+        f"for d in {service_roots}; do\n"
+        "  if [ -f \"$d/bin/bridge.js\" ]; then SVC_DIR=\"$d\"; break; fi\n"
+        "done\n"
+        "[ -n \"$SVC_DIR\" ] || exit 0\n"
+        "if [ -f /tmp/jarvis-bridge.pid ]; then\n"
+        "  PID=$(cat /tmp/jarvis-bridge.pid)\n"
+        "  if [ -n \"$PID\" ] && grep -q bridge.js \"/proc/$PID/cmdline\" 2>/dev/null; then exit 0; fi\n"
+        "fi\n"
+        "setsid -f sh -c \"nohup /usr/bin/node $SVC_DIR/bin/bridge.js >/tmp/jarvis-bridge.log 2>&1\" </dev/null >/dev/null 2>&1\n"
     )
     (control_dir / "postinst").write_text(
         "#!/bin/sh\n"
         "set -e\n"
-        f"if [ -d /media/developer/apps/usr/palm/services/{SERVICE_ID}/bin ]; then\n"
-        f"  chmod 755 /media/developer/apps/usr/palm/services/{SERVICE_ID}/bin/start.sh "
-        f"/media/developer/apps/usr/palm/services/{SERVICE_ID}/bin/stop.sh "
-        f"/media/developer/apps/usr/palm/services/{SERVICE_ID}/bin/ciadpi-armv7l\n"
+        "SVC_DIR=\"\"\n"
+        f"for d in {service_roots}; do\n"
+        "  if [ -f \"$d/bin/bridge.js\" ]; then SVC_DIR=\"$d\"; break; fi\n"
+        "done\n"
+        "if [ -n \"$SVC_DIR\" ]; then\n"
+        "  chmod 755 \"$SVC_DIR/bin/start.sh\" \"$SVC_DIR/bin/stop.sh\" \"$SVC_DIR/bin/ciadpi-armv7l\" 2>/dev/null || true\n"
         "fi\n"
         "mkdir -p /var/palm/ls2-dev/roles/pub\n"
         f"cat > /var/palm/ls2-dev/roles/pub/{APP_ID}.json <<'ROLE'\n"
@@ -271,24 +317,48 @@ def main() -> None:
         "}\n"
         "ROLE\n"
         f"chmod 644 /var/palm/ls2-dev/roles/pub/{APP_ID}.json\n"
+        "mkdir -p /var/lib/webosbrew/init.d\n"
+        "cat > /var/lib/webosbrew/init.d/93-jarvis-bridge <<'BRIDGE'\n"
+        + init_body
+        + "BRIDGE\n"
+        "chmod 755 /var/lib/webosbrew/init.d/93-jarvis-bridge\n"
+        "if [ -f /tmp/jarvis-bridge.pid ]; then\n"
+        "  PID=$(cat /tmp/jarvis-bridge.pid)\n"
+        "  if [ -n \"$PID\" ] && grep -q bridge.js \"/proc/$PID/cmdline\" 2>/dev/null; then\n"
+        "    kill \"$PID\" 2>/dev/null || true\n"
+        "    sleep 1\n"
+        "  fi\n"
+        "  rm -f /tmp/jarvis-bridge.pid\n"
+        "fi\n"
+        "sh /var/lib/webosbrew/init.d/93-jarvis-bridge >/dev/null 2>&1 || true\n"
         "exit 0\n",
         encoding="utf-8",
+        newline="\n",
     )
     (control_dir / "prerm").write_text(
         "#!/bin/sh\n"
+        "if [ -f /tmp/jarvis-bridge.pid ]; then\n"
+        "  PID=$(cat /tmp/jarvis-bridge.pid)\n"
+        "  if [ -n \"$PID\" ] && grep -q bridge.js \"/proc/$PID/cmdline\" 2>/dev/null; then\n"
+        "    kill \"$PID\" 2>/dev/null || true\n"
+        "  fi\n"
+        "  rm -f /tmp/jarvis-bridge.pid\n"
+        "fi\n"
         f"if [ -x /media/developer/apps/usr/palm/services/{SERVICE_ID}/bin/stop.sh ]; then\n"
         f"  /bin/sh /media/developer/apps/usr/palm/services/{SERVICE_ID}/bin/stop.sh >/dev/null 2>&1 || true\n"
         "fi\n"
         "case \"$1\" in\n"
-        "  remove|purge) rm -f /var/lib/webosbrew/init.d/99-jarvisdpi-tv ;;\n"
+        "  remove|purge) rm -f /var/lib/webosbrew/init.d/93-jarvis-bridge /var/lib/webosbrew/init.d/99-jarvisdpi-tv ;;\n"
         "esac\n"
         f"rm -f /var/palm/ls2-dev/roles/pub/{APP_ID}.json\n"
         "exit 0\n",
         encoding="utf-8",
+        newline="\n",
     )
     (control_dir / "postinst").chmod(0o755)
     (control_dir / "prerm").chmod(0o755)
 
+    normalize_text_files(stage)
     make_tar_gz(stage, BUILD / "data.tar.gz")
     make_tar_gz(control_dir, BUILD / "control.tar.gz")
     package = ARTIFACTS / f"{APP_ID}_{VERSION}_all.ipk"
@@ -299,7 +369,7 @@ def main() -> None:
     if binary_hash != "7d3718901a145d03936df0aaa0c9e4d1dd657fefaf0a0b410fda7e017affaf06":
         raise RuntimeError("proven ByeDPI binary checksum mismatch")
     manifest = {
-        "package": str(package),
+        "package": f"artifacts/{package.name}",
         "size": package.stat().st_size,
         "sha256": digest,
         "app_id": APP_ID,
@@ -309,7 +379,7 @@ def main() -> None:
         "byedpi_commit": "ba532298de7b28cfe854aea83d061369d13ca290",
         "status": "PENDING_TV_VERIFICATION",
     }
-    (ARTIFACTS / "build-manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    (ARTIFACTS / "build-manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
     print(json.dumps(manifest, ensure_ascii=False))
 
 

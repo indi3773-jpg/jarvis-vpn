@@ -4,12 +4,13 @@
   "commit": "ae6c5d7382ac2c4d41cd00ced0609cf68cb29f37",
   "versionName": "1.0.7",
   "versionCode": 10,
-  "extracted_path": "C:\\Users\\DIM\\Documents\\Qoder\\2026-11-30\\96a15835\\netfix-lg-1.0.7\\upstream\\NetFixMobile-1.0.7",
+  "extracted_path": "upstream/NetFixMobile-1.0.7",
   "submodules": {
     "byedpi": "ba532298de7b28cfe854aea83d061369d13ca290",
     "hev-socks5-tunnel": "c26333ae1d9a0e69f1ab567ef0a46094bdfadcf1"
   },
   "notes": [
+    "Only the StrategyTester.kt source file needed to regenerate the strategy list is vendored under upstream/.",
     "The 1.0.7 tree references implementations that are not present in the tagged source snapshot.",
     "Android prebuilt native libraries are present, but missing Kotlin implementations cannot be verified from the tag.",
     "The LG port uses the separately proven DNS/SNI transport and does not require the incomplete Android service classes."

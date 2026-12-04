@@ -1,15 +1,15 @@
 {
   "id": "com.github.indi3773-jpg.jarvisdpi",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "type": "web",
   "title": "Jarvis DPI TV",
   "appDescription": "Локальный обход DPI для YouTube на LG webOS: ByeDPI, 85 стратегий, без VPN-сервера.",
   "iconUri": "https://raw.githubusercontent.com/indi3773-jpg/jarvis-vpn/main/docs/dpi-tv-icon.png",
   "sourceUrl": "https://github.com/indi3773-jpg/jarvis-vpn",
   "rootRequired": true,
-  "ipkUrl": "https://github.com/indi3773-jpg/jarvis-vpn/releases/download/dpi-v1.2.0/com.github.indi3773-jpg.jarvisdpi_1.2.0_all.ipk",
+  "ipkUrl": "https://github.com/indi3773-jpg/jarvis-vpn/releases/download/dpi-v1.2.1/com.github.indi3773-jpg.jarvisdpi_1.2.1_all.ipk",
   "ipkHash": {
-    "sha256": "d9fbfbf99f4376a60272e2039332ef4a9caafc3dd14c6ae1b22ad82f51324f91"
+    "sha256": "4f51c2c97256a8e95e990ac789ba5b347b82a15feb09cdb37ca05a0e912e609e"
   },
-  "ipkSize": 374706
+  "ipkSize": 377524
 }

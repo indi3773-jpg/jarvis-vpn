@@ -6,3 +6,5 @@
 *.pyc
 *.log
 **/vendor/*.ipk
+dpi-tv/build/
+heavy/build/control/

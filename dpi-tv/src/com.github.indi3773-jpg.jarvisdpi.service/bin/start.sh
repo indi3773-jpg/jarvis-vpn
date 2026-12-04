@@ -17,6 +17,12 @@ if ! node "$BASE/control.js" prepare > "$DATA/prepare.json" 2> "$DATA/prepare.er
   exit 1
 fi
 
+i=0
+while [ "$i" -lt 15 ] && grep -qi ':0438' /proc/net/tcp /proc/net/tcp6 2>/dev/null; do
+  sleep 1
+  i=$((i + 1))
+done
+
 printf 'nameserver 127.0.0.2\noptions timeout:1 attempts:2\n' > "$DATA/resolv.host.conf"
 printf 'nameserver 127.0.0.2\noptions timeout:1 attempts:2\n' > "$DATA/resolv.youtube.conf"
 

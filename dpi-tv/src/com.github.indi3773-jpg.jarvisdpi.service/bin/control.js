@@ -264,10 +264,17 @@ function nameservers(file) {
   }
 }
 
+function cleanNameservers(list) {
+  return list.filter(function (address) { return address !== '127.0.0.2'; });
+}
+
 function originalDns() {
-  const saved = nameservers(path.join(DATA, 'original.resolv.conf'));
+  const saved = cleanNameservers(nameservers(path.join(DATA, 'original.resolv.conf')));
   if (saved.length) return saved;
-  return nameservers(HOST_RESOLV);
+  const host = cleanNameservers(nameservers(HOST_RESOLV));
+  if (host.length) return host;
+  const network = networkInfo();
+  return network.gateway ? [network.gateway] : [];
 }
 
 function mounts() {
@@ -333,13 +340,15 @@ async function prepare() {
   const activeStrategy = settings.activeStrategy;
   const dnsSelection = selectedDns(settings, network);
   const dnsAddress = await resolveDnsAddress(dnsSelection.address);
-  const currentNameservers = nameservers(HOST_RESOLV);
-  if (currentNameservers.length) {
-    fs.writeFileSync(path.join(DATA, 'original.resolv.conf'), currentNameservers.map(function (address) { return 'nameserver ' + address; }).join('\n') + '\n');
+  const savedDnsPath = path.join(DATA, 'original.resolv.conf');
+  const currentNameservers = cleanNameservers(nameservers(HOST_RESOLV));
+  const savedNameservers = cleanNameservers(nameservers(savedDnsPath));
+  if (!savedNameservers.length && currentNameservers.length) {
+    fs.writeFileSync(savedDnsPath, currentNameservers.map(function (address) { return 'nameserver ' + address; }).join('\n') + '\n');
   }
 
   const config = {
-    version: '1.2.0',
+    version: '1.2.1',
     transport: 'dns-sni',
     mode: 'youtube',
     dnsHost: '127.0.0.2',
@@ -381,7 +390,7 @@ async function status() {
   const running = nodeAlive && byeAlive && hostMounted && (!youtubeRequired || youtubeMounted);
   return {
     running: running,
-    version: '1.2.0',
+    version: '1.2.1',
     transport: 'dns-sni',
     mode: 'youtube',
     network: network,

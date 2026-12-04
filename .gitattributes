@@ -8,3 +8,6 @@
 *.svg text eol=lf
 *.ipk binary
 *.png binary
+*.js text eol=lf
+*.html text eol=lf
+*.css text eol=lf

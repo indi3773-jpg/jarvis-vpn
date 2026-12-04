@@ -17,11 +17,14 @@ SRC_DIR = os.path.join(PROJ, "src")
 ORIG_IPK = os.path.join(PROJ, "vendor", "com.proxytune_2.4.0_all.ipk")
 BASE_IPK_URL = "https://github.com/sobolevcode/ProxyTune/releases/download/v2.4.0/com.proxytune_2.4.0_all.ipk"
 BASE_IPK_SHA256 = "b64a71479cb6b70343701ec16093d7f4475a757a7c37c7de6a8b747f33ab5391"
-OUT_IPK = os.path.join(PROJ, "artifacts", "com.proxytune_3.0.12_all.ipk")
+VERSION = "3.0.13"
+APP_ID = "com.proxytune"
+SERVICE_ID = "com.proxytune.service"
+OUT_IPK = os.path.join(PROJ, "artifacts", "com.proxytune_" + VERSION + "_all.ipk")
 DONATION_FILE = os.path.join(PROJ, "donation.local.json")
 SUPPORT_QR = os.path.join(SRC_DIR, "com.proxytune", "support-qr.png")
 
-PATCHED_SERVICE = os.path.join(HERE, "src", "proxy_service.js")
+PATCHED_SERVICE = os.path.join(SRC_DIR, "com.proxytune.service", "proxy_service.js")
 PATCHED_PHONE = os.path.join(SRC_DIR, "com.proxytune.service", "phone.html")
 PATCHED_PHONE_CSS = os.path.join(SRC_DIR, "com.proxytune.service", "css", "phone.css")
 PATCHED_PHONE_DONATION = os.path.join(SRC_DIR, "com.proxytune.service", "donation.js")
@@ -155,7 +158,10 @@ def main():
     data_gz = members["data.tar.gz"]["body"]
 
     with tarfile.open(fileobj=io.BytesIO(control_gz), mode="r:gz") as tf:
-        control = tf.extractfile("control").read().replace(b"Version: 2.4.0", b"Version: 3.0.12")
+        control = tf.extractfile("control").read().replace(b"Version: 2.4.0", b"Version: " + VERSION.encode())
+    control = control.replace(b"Maintainer: N/A <nobody@example.com>", b"Maintainer: Jarvis VPN")
+    control = control.replace(b"Description: This is a webOS application.", b"Description: Jarvis VPN for LG webOS")
+    control = control.replace(b"webOS-Packager-Version: x.y.x", b"webOS-Packager-Version: 3.0.5")
 
     # remember original file modes (exec bits on bin/ etc.)
     orig_modes = {}
@@ -200,6 +206,18 @@ def main():
     overlay(PATCHED_ICON, "usr/palm/applications/com.proxytune/icon-v6.png")
     overlay(PATCHED_APPINFO, "usr/palm/applications/com.proxytune/appinfo.json")
     overlay(PATCHED_PACKAGE, "usr/palm/services/com.proxytune.service/package.json")
+    packageinfo = {
+        "id": APP_ID,
+        "version": VERSION,
+        "app": APP_ID,
+        "services": [SERVICE_ID],
+    }
+    packageinfo_path = os.path.join(stage, "usr/palm/packages", APP_ID, "packageinfo.json")
+    os.makedirs(os.path.dirname(packageinfo_path), exist_ok=True)
+    with open(packageinfo_path, "w", encoding="utf-8", newline="\n") as f:
+        json.dump(packageinfo, f, ensure_ascii=False, indent=2)
+        f.write("\n")
+    print("generated ->", os.path.relpath(packageinfo_path, stage))
 
     if donation_qr:
         for rel in ["usr/palm/applications/com.proxytune/donation-qr.png", "usr/palm/services/com.proxytune.service/donation-qr.png"]:
@@ -210,9 +228,26 @@ def main():
             print("generated ->", rel, len(donation_qr))
 
     # 3) rebuild data.tar.gz (gzip, deterministic)
+    def normalize_text_files(root):
+        suffixes = {".js", ".json", ".html", ".css", ".sh", ".txt", ".md", ".svg"}
+        for base, _, files in os.walk(root):
+            for name in files:
+                path = os.path.join(base, name)
+                if os.path.splitext(name)[1].lower() not in suffixes:
+                    continue
+                with open(path, "rb") as fh:
+                    data = fh.read()
+                fixed = data.replace(b"\r\n", b"\n").replace(b"\r", b"\n")
+                if fixed != data:
+                    with open(path, "wb") as fh:
+                        fh.write(fixed)
+
+    normalize_text_files(stage)
+
     def tar_filter(ti):
         ti.uid = ti.gid = 0
         ti.uname = ti.gname = ""
+        ti.mtime = 0
         orig = orig_modes.get(ti.name, ti.mode)
         if ti.isreg():
             # keep original exec bits (bin/ tools), default 0644
@@ -222,31 +257,104 @@ def main():
         return ti
 
     buf = io.BytesIO()
-    with tarfile.open(fileobj=buf, mode="w:gz", format=tarfile.USTAR_FORMAT) as tf:
-        for root, dirs, files in os.walk(stage):
-            for d in sorted(dirs):
-                full = os.path.join(root, d)
-                rel = os.path.relpath(full, stage).replace(os.sep, "/")
-                ti = tf.gettarinfo(full, arcname=rel)
-                tf.addfile(tar_filter(ti))
-            for f in sorted(files):
-                full = os.path.join(root, f)
-                rel = os.path.relpath(full, stage).replace(os.sep, "/")
-                ti = tf.gettarinfo(full, arcname=rel)
-                with open(full, "rb") as fh:
-                    tf.addfile(tar_filter(ti), fh)
+    with gzip.GzipFile(filename="", mode="wb", fileobj=buf, mtime=0) as compressed:
+        with tarfile.open(fileobj=compressed, mode="w", format=tarfile.USTAR_FORMAT) as tf:
+            for root, dirs, files in os.walk(stage):
+                dirs.sort()
+                for d in sorted(dirs):
+                    full = os.path.join(root, d)
+                    rel = os.path.relpath(full, stage).replace(os.sep, "/")
+                    ti = tf.gettarinfo(full, arcname=rel)
+                    tf.addfile(tar_filter(ti))
+                for f in sorted(files):
+                    full = os.path.join(root, f)
+                    rel = os.path.relpath(full, stage).replace(os.sep, "/")
+                    ti = tf.gettarinfo(full, arcname=rel)
+                    with open(full, "rb") as fh:
+                        tf.addfile(tar_filter(ti), fh)
     new_data_gz = buf.getvalue()
 
     with tarfile.open(fileobj=io.BytesIO(new_data_gz), mode="r:gz") as tf:
         installed_size = sum(ti.size for ti in tf.getmembers() if ti.isfile())
     control = re.sub(rb"Installed-Size: \d+", b"Installed-Size: " + str(installed_size).encode(), control)
+    service_roots = (
+        "/media/developer/apps/usr/palm/services/" + SERVICE_ID + " "
+        "/media/cryptofs/apps/usr/palm/services/" + SERVICE_ID + " "
+        "/usr/palm/services/" + SERVICE_ID
+    )
+    init_body = (
+        "#!/bin/sh\n"
+        "SVC_DIR=\"\"\n"
+        "for d in " + service_roots + "; do\n"
+        "  if [ -f \"$d/proxy_service.js\" ]; then SVC_DIR=\"$d\"; break; fi\n"
+        "done\n"
+        "[ -n \"$SVC_DIR\" ] || exit 0\n"
+        "if wget -qO- http://127.0.0.1:8888/status >/dev/null 2>&1; then exit 0; fi\n"
+        "setsid -f sh -c \"nohup /usr/bin/node $SVC_DIR/proxy_service.js >/tmp/jarvis-vpn-service.log 2>&1\" </dev/null >/dev/null 2>&1\n"
+    )
+    postinst = (
+        "#!/bin/sh\n"
+        "SVC_DIR=\"\"\n"
+        "for d in " + service_roots + "; do\n"
+        "  if [ -f \"$d/proxy_service.js\" ]; then SVC_DIR=\"$d\"; break; fi\n"
+        "done\n"
+        "if [ -f /tmp/jarvis-vpn-service.pid ]; then\n"
+        "  PID=$(cat /tmp/jarvis-vpn-service.pid)\n"
+        "  if [ -n \"$PID\" ] && grep -q proxy_service.js \"/proc/$PID/cmdline\" 2>/dev/null; then\n"
+        "    kill \"$PID\" 2>/dev/null || true\n"
+        "    sleep 1\n"
+        "  fi\n"
+        "  rm -f /tmp/jarvis-vpn-service.pid\n"
+        "fi\n"
+        "if [ -n \"$SVC_DIR\" ]; then\n"
+        "  mkdir -p /var/lib/webosbrew/init.d\n"
+        "  cat > /var/lib/webosbrew/init.d/98-jarvis-vpn-service <<'SVCINIT'\n"
+        + init_body +
+        "SVCINIT\n"
+        "  chmod 755 /var/lib/webosbrew/init.d/98-jarvis-vpn-service\n"
+        "  sh /var/lib/webosbrew/init.d/98-jarvis-vpn-service >/dev/null 2>&1 || true\n"
+        "fi\n"
+        "exit 0\n"
+    )
+    prerm = (
+        "#!/bin/sh\n"
+        "if [ -f /tmp/jarvis-vpn-service.pid ]; then\n"
+        "  PID=$(cat /tmp/jarvis-vpn-service.pid)\n"
+        "  if [ -n \"$PID\" ] && grep -q proxy_service.js \"/proc/$PID/cmdline\" 2>/dev/null; then\n"
+        "    kill \"$PID\" 2>/dev/null || true\n"
+        "  fi\n"
+        "  rm -f /tmp/jarvis-vpn-service.pid\n"
+        "fi\n"
+        "case \"$1\" in\n"
+        "  remove|purge) rm -f /var/lib/webosbrew/init.d/98-jarvis-vpn-service /var/lib/webosbrew/init.d/99-proxytune ;;\n"
+        "esac\n"
+        "exit 0\n"
+    )
+    control_dir = os.path.join(HERE, "control")
+    if os.path.exists(control_dir):
+        import shutil
+        shutil.rmtree(control_dir)
+    os.makedirs(control_dir)
+    with open(os.path.join(control_dir, "control"), "wb") as f:
+        f.write(control)
+    with open(os.path.join(control_dir, "postinst"), "w", encoding="utf-8", newline="\n") as f:
+        f.write(postinst)
+    with open(os.path.join(control_dir, "prerm"), "w", encoding="utf-8", newline="\n") as f:
+        f.write(prerm)
     control_buf = io.BytesIO()
-    with tarfile.open(fileobj=control_buf, mode="w:gz", format=tarfile.USTAR_FORMAT) as tf:
-        ti = tarfile.TarInfo("control")
-        ti.size = len(control)
-        ti.mode = 0o644
-        ti.mtime = 0
-        tf.addfile(ti, io.BytesIO(control))
+    with gzip.GzipFile(filename="", mode="wb", fileobj=control_buf, mtime=0) as compressed:
+        with tarfile.open(fileobj=compressed, mode="w", format=tarfile.USTAR_FORMAT) as tf:
+            for name in ("control", "postinst", "prerm"):
+                path = os.path.join(control_dir, name)
+                with open(path, "rb") as f:
+                    blob = f.read()
+                ti = tarfile.TarInfo(name)
+                ti.size = len(blob)
+                ti.mode = 0o755 if name in ("postinst", "prerm") else 0o644
+                ti.mtime = 0
+                ti.uid = ti.gid = 0
+                ti.uname = ti.gname = "root"
+                tf.addfile(ti, io.BytesIO(blob))
     control_gz = control_buf.getvalue()
 
     # 4) re-assemble ar
@@ -258,7 +366,23 @@ def main():
     ipk = make_ar(new_members)
     with open(OUT_IPK, "wb") as f:
         f.write(ipk)
+    digest = hashlib.sha256(ipk).hexdigest()
+    manifest = {
+        "package": os.path.basename(OUT_IPK),
+        "size": len(ipk),
+        "sha256": digest,
+        "base_sha256": BASE_IPK_SHA256,
+        "app_id": APP_ID,
+        "service_id": SERVICE_ID,
+        "version": VERSION,
+        "status": "PENDING_TV_VERIFICATION",
+    }
+    manifest_path = os.path.join(os.path.dirname(OUT_IPK), "build-manifest.json")
+    with open(manifest_path, "w", encoding="utf-8", newline="\n") as f:
+        json.dump(manifest, f, ensure_ascii=False, indent=2)
+        f.write("\n")
     print("WROTE:", OUT_IPK, len(ipk))
+    print(json.dumps(manifest, ensure_ascii=False))
 
 if __name__ == "__main__":
     main()

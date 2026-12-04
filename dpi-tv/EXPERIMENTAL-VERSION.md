@@ -1,6 +1,33 @@
-# Jarvis DPI TV 1.2.0 — TV-first сборка для LG webOS
+# Jarvis DPI TV 1.2.1 — TV-first сборка для LG webOS
 
-Дата: **1 декабря 2026**. Статус: **собрана, установлена и проверена на реальном телевизоре; текущая публичная версия**.
+Дата: **4 декабря 2026**. Статус: **собрана, установлена и проверена на реальном телевизоре; текущая публичная версия**.
+
+## Версия 1.2.1 (4 декабря 2026)
+
+Исправляет установку через `appInstallService` и убирает ручной патч моста.
+
+| Параметр | Значение |
+|---|---|
+| Версия | `1.2.1` |
+| IPK | `artifacts/com.github.indi3773-jpg.jarvisdpi_1.2.1_all.ipk` |
+| Размер | `377524` байт |
+| SHA-256 IPK | `4f51c2c97256a8e95e990ac789ba5b347b82a15feb09cdb37ca05a0e912e609e` |
+| Статус | `VERIFIED_ON_TV` (установлен и проверен на LG webOS 6.5.3) |
+
+Что изменено:
+
+- `control` дополнен `Installed-Size`, `webOS-Package-Format-Version: 2`, `webOS-Packager-Version: 3.0.5`.
+- В `data.tar.gz` добавлен `usr/palm/packages/com.github.indi3773-jpg.jarvisdpi/packageinfo.json`.
+- В IPK включён `bridge.js`; `postinst` предусматривает автозапуск `93-jarvis-bridge`, `prerm` останавливает и удаляет его.
+- `bridge.js` принимает только `control.js`, `start.sh`, `stop.sh` этого приложения и проверяет Origin; остальные команды получают 403.
+- `app.js` содержит повтор загрузки настроек и cache-bust `?v=4`; во время остановки показывается «Остановка…»; текстовые файлы пакета собираются с LF.
+
+Проверка 4 декабря 2026: `appInstallService` вернул `statusValue: 30`; после запуска
+поднялись `ciadpi-armv7l` и `node-proxy.js`, DNS был переведён на `127.0.0.2`,
+YouTube-домены разрешались через локальный прокси; после остановки DNS вернулся
+к `::1`/`127.0.0.1`, bind-монтирования и процессы исчезли. На этом телевизоре
+`appInstallService` не выполняет `postinst`, поэтому мост не запускался, и
+приложение работало через резервный путь Homebrew/Luna. Это ожидаемое поведение.
 
 Прежний эталон Jarvis DPI 1.0.5 (`netfix-dpi-tv/WORKING/Jarvis-DPI-1.0.5-WORKING.ipk`) **не изменялся** и остаётся страховкой для отката. Внутри приложения упоминаний 1.0.5 нет.
 
@@ -11,10 +38,10 @@
 | Название | Jarvis DPI TV |
 | App ID | `com.github.indi3773-jpg.jarvisdpi` |
 | Service ID | `com.github.indi3773-jpg.jarvisdpi.service` |
-| Версия | `1.2.0` |
-| IPK | `artifacts/com.github.indi3773-jpg.jarvisdpi_1.2.0_all.ipk` |
-| Размер | `374706` байт |
-| SHA-256 IPK | `d9fbfbf99f4376a60272e2039332ef4a9caafc3dd14c6ae1b22ad82f51324f91` |
+| Версия | `1.2.1` |
+| IPK | `artifacts/com.github.indi3773-jpg.jarvisdpi_1.2.1_all.ipk` |
+| Размер | `377524` байт |
+| SHA-256 IPK | `4f51c2c97256a8e95e990ac789ba5b347b82a15feb09cdb37ca05a0e912e609e` |
 | Иконка (в пакете и на ТВ) | SHA-256 `866bc5e258757268cc915d6a954566a2146ac3b96d4344916579fa08a751b5e0` |
 | ByeDPI SHA-256 | `7d3718901a145d03936df0aaa0c9e4d1dd657fefaf0a0b410fda7e017affaf06` |
 | NetFix commit | `ae6c5d7382ac2c4d41cd00ced0609cf68cb29f37` |
